@@ -22,13 +22,29 @@ A catalog of independent, portable [Agent Skills](https://agentskills.io/specifi
 | [Project Roadmap](https://github.com/happycloudwtf/project-roadmap-blueprint) | Create and maintain the project's living plan, hierarchy, task lifecycle, dependencies, and next action. | [SKILL.md](https://github.com/happycloudwtf/project-roadmap-blueprint/blob/main/SKILL.md) |
 | [Git Operations](https://github.com/happycloudwtf/git-operations-blueprint) | Manage commits, pushes, releases, Git access, and ignore rules without publishing private working files. | [SKILL.md](https://github.com/happycloudwtf/git-operations-blueprint/blob/main/SKILL.md) |
 
-## Install and combine
+## Install the collection
 
-Open an individual repository for install instructions, or install one skill from the project where it will be used:
+From your project directory, run the commands below to install all 15 skills. To install only some of them, run just the lines you need. The [Skills CLI](https://github.com/vercel-labs/skills#install-a-skill) may prompt you to choose which agents to install to.
 
 ```bash
+npx skills add happycloudwtf/codebase-blueprint
+npx skills add happycloudwtf/product-structure-blueprint
+npx skills add happycloudwtf/feature-blueprint
+npx skills add happycloudwtf/api-contract-blueprint
+npx skills add happycloudwtf/data-model-blueprint
+npx skills add happycloudwtf/ui-consistency-blueprint
+npx skills add happycloudwtf/security-blueprint
+npx skills add happycloudwtf/documentation-blueprint
+npx skills add happycloudwtf/workflow-blueprint
+npx skills add happycloudwtf/event-architecture-blueprint
+npx skills add happycloudwtf/configuration-blueprint
+npx skills add happycloudwtf/integration-blueprint
 npx skills add happycloudwtf/observability-blueprint
+npx skills add happycloudwtf/project-roadmap-blueprint
+npx skills add happycloudwtf/git-operations-blueprint
 ```
+
+## Combine skills
 
 Start with the immediate task. For a provider outage, Integration defines recovery, Observability defines the signals that show degradation and recovery, and Configuration defines which timeouts or telemetry controls can vary by deploy. See [combination examples and manual smoke checks](GUIDE.md) for more. Companion links are navigation, not dependencies or automatic loading.
 
