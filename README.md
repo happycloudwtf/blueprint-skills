@@ -21,10 +21,19 @@ A catalog of independent, portable [Agent Skills](https://agentskills.io/specifi
 | [Observability](https://github.com/happycloudwtf/observability-blueprint) | Standardize logs, correlation, metrics, traces, health, audit, dashboards, and alerts. | [SKILL.md](https://github.com/happycloudwtf/observability-blueprint/blob/main/SKILL.md) |
 | [Project Roadmap](https://github.com/happycloudwtf/project-roadmap-blueprint) | Create and maintain the project's living plan, hierarchy, task lifecycle, dependencies, and next action. | [SKILL.md](https://github.com/happycloudwtf/project-roadmap-blueprint/blob/main/SKILL.md) |
 | [Git Operations](https://github.com/happycloudwtf/git-operations-blueprint) | Manage commits, pushes, releases, Git access, and ignore rules without publishing private working files. | [SKILL.md](https://github.com/happycloudwtf/git-operations-blueprint/blob/main/SKILL.md) |
+| [Testing & Quality](https://github.com/happycloudwtf/testing-quality-blueprint) | Choose tests by risk and gather reliable evidence for acceptance and regressions. | [SKILL.md](https://github.com/happycloudwtf/testing-quality-blueprint/blob/main/SKILL.md) |
+| [CI/CD](https://github.com/happycloudwtf/ci-cd-blueprint) | Automate checks, builds, and artifact promotion with explicit delivery gates. | [SKILL.md](https://github.com/happycloudwtf/ci-cd-blueprint/blob/main/SKILL.md) |
+| [Deployment](https://github.com/happycloudwtf/deployment-blueprint) | Roll out a version, verify production health, and recover safely if it degrades. | [SKILL.md](https://github.com/happycloudwtf/deployment-blueprint/blob/main/SKILL.md) |
+| [Performance](https://github.com/happycloudwtf/performance-blueprint) | Set performance budgets, measure representative workloads, and verify improvements. | [SKILL.md](https://github.com/happycloudwtf/performance-blueprint/blob/main/SKILL.md) |
+| [Localization](https://github.com/happycloudwtf/localization-blueprint) | Handle language, regional formatting, locale fallback, and right-to-left layouts. | [SKILL.md](https://github.com/happycloudwtf/localization-blueprint/blob/main/SKILL.md) |
+| [Search & Discovery](https://github.com/happycloudwtf/search-discovery-blueprint) | Trace code and docs to authoritative sources and map the impact of a change. | [SKILL.md](https://github.com/happycloudwtf/search-discovery-blueprint/blob/main/SKILL.md) |
+| [Refactoring](https://github.com/happycloudwtf/refactoring-blueprint) | Improve internal structure in small, verified steps while preserving behavior. | [SKILL.md](https://github.com/happycloudwtf/refactoring-blueprint/blob/main/SKILL.md) |
+| [Accessibility](https://github.com/happycloudwtf/accessibility-blueprint) | Design and verify accessible interfaces and complete user journeys. | [SKILL.md](https://github.com/happycloudwtf/accessibility-blueprint/blob/main/SKILL.md) |
+| [Context Memory](https://github.com/happycloudwtf/context-memory-blueprint) | Capture lasting rules, decisions, and findings and recover them without chat history. | [SKILL.md](https://github.com/happycloudwtf/context-memory-blueprint/blob/main/SKILL.md) |
 
 ## Install the collection
 
-From your project directory, run the commands below to install all 15 skills. To install only some of them, run just the lines you need. The [Skills CLI](https://github.com/vercel-labs/skills#install-a-skill) may prompt you to choose which agents to install to.
+From your project directory, run the commands below to install all 24 skills. To install only some of them, run just the lines you need. The [Skills CLI](https://github.com/vercel-labs/skills#install-a-skill) may prompt you to choose which agents to install to.
 
 ```bash
 npx skills add happycloudwtf/codebase-blueprint
@@ -42,6 +51,15 @@ npx skills add happycloudwtf/integration-blueprint
 npx skills add happycloudwtf/observability-blueprint
 npx skills add happycloudwtf/project-roadmap-blueprint
 npx skills add happycloudwtf/git-operations-blueprint
+npx skills add happycloudwtf/testing-quality-blueprint
+npx skills add happycloudwtf/ci-cd-blueprint
+npx skills add happycloudwtf/deployment-blueprint
+npx skills add happycloudwtf/performance-blueprint
+npx skills add happycloudwtf/localization-blueprint
+npx skills add happycloudwtf/search-discovery-blueprint
+npx skills add happycloudwtf/refactoring-blueprint
+npx skills add happycloudwtf/accessibility-blueprint
+npx skills add happycloudwtf/context-memory-blueprint
 ```
 
 ## Combine skills
