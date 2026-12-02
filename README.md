@@ -1,0 +1,37 @@
+# Blueprint Skills
+
+A catalog of independent, portable [Agent Skills](https://agentskills.io/specification) for designing, building, and maintaining software. This hub is documentation, not an installer or a skill bundle. Each skill lives in its own repository and can be installed independently.
+
+## Choose a skill
+
+| Skill | When to use it | Instructions |
+| --- | --- | --- |
+| [Codebase](https://github.com/happycloudwtf/codebase-blueprint) | Place files and modules, define dependency boundaries, or map a repository. | [SKILL.md](https://github.com/happycloudwtf/codebase-blueprint/blob/main/SKILL.md) |
+| [Product Structure](https://github.com/happycloudwtf/product-structure-blueprint) | Define what related entities share and how their capabilities vary. | [SKILL.md](https://github.com/happycloudwtf/product-structure-blueprint/blob/main/SKILL.md) |
+| [Feature](https://github.com/happycloudwtf/feature-blueprint) | Turn an outcome into acceptance criteria, verified slices, and a release plan. | [SKILL.md](https://github.com/happycloudwtf/feature-blueprint/blob/main/SKILL.md) |
+| [API Contract](https://github.com/happycloudwtf/api-contract-blueprint) | Define caller-visible behavior, errors, versions, and compatibility. | [SKILL.md](https://github.com/happycloudwtf/api-contract-blueprint/blob/main/SKILL.md) |
+| [Data Model](https://github.com/happycloudwtf/data-model-blueprint) | Define data ownership, invariants, schema changes, and safe migrations. | [SKILL.md](https://github.com/happycloudwtf/data-model-blueprint/blob/main/SKILL.md) |
+| [UI Consistency](https://github.com/happycloudwtf/ui-consistency-blueprint) | Reuse accessible interface patterns, components, and states. | [SKILL.md](https://github.com/happycloudwtf/ui-consistency-blueprint/blob/main/SKILL.md) |
+| [Security](https://github.com/happycloudwtf/security-blueprint) | Define and verify defensive controls, trust boundaries, and access rules. | [SKILL.md](https://github.com/happycloudwtf/security-blueprint/blob/main/SKILL.md) |
+| [Documentation](https://github.com/happycloudwtf/documentation-blueprint) | Keep authoritative docs and agent navigation current; resume work without chat history. | [SKILL.md](https://github.com/happycloudwtf/documentation-blueprint/blob/main/SKILL.md) |
+| [Workflow](https://github.com/happycloudwtf/workflow-blueprint) | Model business transitions, timers, compensation, and recovery. | [SKILL.md](https://github.com/happycloudwtf/workflow-blueprint/blob/main/SKILL.md) |
+| [Event Architecture](https://github.com/happycloudwtf/event-architecture-blueprint) | Define async event contracts, delivery, deduplication, ordering, and replay. | [SKILL.md](https://github.com/happycloudwtf/event-architecture-blueprint/blob/main/SKILL.md) |
+| [Configuration](https://github.com/happycloudwtf/configuration-blueprint) | Define settings, defaults, precedence, secret references, and feature flags. | [SKILL.md](https://github.com/happycloudwtf/configuration-blueprint/blob/main/SKILL.md) |
+| [Integration](https://github.com/happycloudwtf/integration-blueprint) | Design provider adapters, webhooks, timeouts, retries, and recovery. | [SKILL.md](https://github.com/happycloudwtf/integration-blueprint/blob/main/SKILL.md) |
+| [Observability](https://github.com/happycloudwtf/observability-blueprint) | Standardize logs, correlation, metrics, traces, health, audit, dashboards, and alerts. | [SKILL.md](https://github.com/happycloudwtf/observability-blueprint/blob/main/SKILL.md) |
+
+## Install and combine
+
+Open an individual repository for install instructions, or install one skill from the project where it will be used:
+
+```bash
+npx skills add happycloudwtf/observability-blueprint
+```
+
+Start with the immediate task. For a provider outage, Integration defines recovery, Observability defines the signals that show degradation and recovery, and Configuration defines which timeouts or telemetry controls can vary by deploy. See [combination examples and manual smoke checks](GUIDE.md) for more. Companion links are navigation, not dependencies or automatic loading.
+
+Update project docs in the same slice as the behavior they describe. Link the exact skill and project document from the existing client instruction file; keep live decisions, checks, and next actions in a plan, issue, or PR. See [Documentation Blueprint: Make context recoverable](https://github.com/happycloudwtf/documentation-blueprint/blob/main/SKILL.md#5-make-context-recoverable).
+
+## License
+
+MIT. See [LICENSE](LICENSE). Each linked repository carries its own license.
