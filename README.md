@@ -20,6 +20,7 @@ A catalog of independent, portable [Agent Skills](https://agentskills.io/specifi
 | [Integration](https://github.com/happycloudwtf/integration-blueprint) | Design provider adapters, webhooks, timeouts, retries, and recovery. | [SKILL.md](https://github.com/happycloudwtf/integration-blueprint/blob/main/SKILL.md) |
 | [Observability](https://github.com/happycloudwtf/observability-blueprint) | Standardize logs, correlation, metrics, traces, health, audit, dashboards, and alerts. | [SKILL.md](https://github.com/happycloudwtf/observability-blueprint/blob/main/SKILL.md) |
 | [Project Roadmap](https://github.com/happycloudwtf/project-roadmap-blueprint) | Create and maintain the project's living plan, hierarchy, task lifecycle, dependencies, and next action. | [SKILL.md](https://github.com/happycloudwtf/project-roadmap-blueprint/blob/main/SKILL.md) |
+| [Git Operations](https://github.com/happycloudwtf/git-operations-blueprint) | Manage commits, pushes, releases, Git access, and ignore rules without publishing private working files. | [SKILL.md](https://github.com/happycloudwtf/git-operations-blueprint/blob/main/SKILL.md) |
 
 ## Install and combine
 
