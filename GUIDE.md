@@ -9,5 +9,6 @@ Use the smallest useful set; links do not install or load another skill.
 | Async business process | [Workflow Blueprint](https://github.com/happycloudwtf/workflow-blueprint/blob/main/SKILL.md) | Event Architecture for transport, API/Data Model for boundaries, Observability for recovery signals |
 | Production settings or flag | [Configuration Blueprint](https://github.com/happycloudwtf/configuration-blueprint/blob/main/SKILL.md) | Security for secret policy, Observability for safe telemetry and flag-health signals |
 | Logs, metrics, traces, probes or alerts | [Observability Blueprint](https://github.com/happycloudwtf/observability-blueprint/blob/main/SKILL.md) | API for error semantics, Security for audit/data access, Integration for provider boundaries, Documentation for runbooks |
+| Project planning and task sequencing | [Project Roadmap Blueprint](https://github.com/happycloudwtf/project-roadmap-blueprint/blob/main/SKILL.md) | Feature for implementation slices, Codebase for boundaries, Documentation for authoritative project records, plus only the domain skills affected by the item |
 
 For a real project, record the chosen skills and exact project-document links in its `AGENTS.md`, `CLAUDE.md`, or documented client entry point. Put decisions, evidence, unresolved questions, and the next action in the task record.
