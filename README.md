@@ -2,6 +2,8 @@
 
 A catalog of independent, portable [Agent Skills](https://agentskills.io/specification) for designing, building, and maintaining software. This hub is documentation, not an installer or a skill bundle. Each skill lives in its own repository and can be installed independently.
 
+For repository orientation and cross-file questions, also consider the external open-source [Graphify](https://github.com/Graphify-Labs/graphify) skill. It builds a local, queryable knowledge graph and complements these task-oriented blueprints; it is not part of this collection and is not included in the 24-install command block below.
+
 ## Choose a skill
 
 | Skill | When to use it | Instructions |
@@ -27,6 +29,7 @@ A catalog of independent, portable [Agent Skills](https://agentskills.io/specifi
 | [Performance](https://github.com/happycloudwtf/performance-blueprint) | Set performance budgets, measure representative workloads, and verify improvements. | [SKILL.md](https://github.com/happycloudwtf/performance-blueprint/blob/main/SKILL.md) |
 | [Localization](https://github.com/happycloudwtf/localization-blueprint) | Handle language, regional formatting, locale fallback, and right-to-left layouts. | [SKILL.md](https://github.com/happycloudwtf/localization-blueprint/blob/main/SKILL.md) |
 | [Search & Discovery](https://github.com/happycloudwtf/search-discovery-blueprint) | Trace code and docs to authoritative sources and map the impact of a change. | [SKILL.md](https://github.com/happycloudwtf/search-discovery-blueprint/blob/main/SKILL.md) |
+| [Graphify (external)](https://github.com/Graphify-Labs/graphify) | Build and query a knowledge graph when repository structure and cross-file relationships need broader orientation. | [SKILL.md](https://github.com/Graphify-Labs/graphify/blob/v8/skills/graphify/SKILL.md) |
 | [Refactoring](https://github.com/happycloudwtf/refactoring-blueprint) | Improve internal structure in small, verified steps while preserving behavior. | [SKILL.md](https://github.com/happycloudwtf/refactoring-blueprint/blob/main/SKILL.md) |
 | [Accessibility](https://github.com/happycloudwtf/accessibility-blueprint) | Design and verify accessible interfaces and complete user journeys. | [SKILL.md](https://github.com/happycloudwtf/accessibility-blueprint/blob/main/SKILL.md) |
 | [Context Memory](https://github.com/happycloudwtf/context-memory-blueprint) | Capture lasting rules, decisions, and findings and recover them without chat history. | [SKILL.md](https://github.com/happycloudwtf/context-memory-blueprint/blob/main/SKILL.md) |
