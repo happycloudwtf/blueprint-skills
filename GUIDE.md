@@ -2,6 +2,8 @@
 
 Use the smallest useful set; links do not install or load another skill.
 
+Follow established placement for routine edits; use Codebase when a structural decision is needed. Use Product Structure for a family with a shared contract, rather than a single unrelated entity. Use Project Roadmap for an explicit planning need or existing planned work, not to create a roadmap for a self-contained request.
+
 | Situation | Start with | Add when needed |
 | --- | --- | --- |
 | New cross-layer feature | [Feature Blueprint](https://github.com/happycloudwtf/feature-blueprint/blob/main/SKILL.md) | Codebase, Product Structure, API, Data Model, UI, Security, Observability, Documentation |
@@ -20,6 +22,7 @@ Use the smallest useful set; links do not install or load another skill.
 | Orient in an unfamiliar repository or trace cross-file relationships | [Graphify](https://github.com/Graphify-Labs/graphify/blob/v8/skills/graphify/SKILL.md) | Search & Discovery for source-of-truth verification, Codebase for intended boundaries, Documentation for maintained navigation |
 | Improve structure without changing behavior | [Refactoring Blueprint](https://github.com/happycloudwtf/refactoring-blueprint/blob/main/SKILL.md) | Search & Discovery for callers, Testing & Quality for characterization, Codebase for placement |
 | Keyboard, assistive technology, or accessibility review | [Accessibility Blueprint](https://github.com/happycloudwtf/accessibility-blueprint/blob/main/SKILL.md) | UI Consistency for component patterns, Localization for localized user journeys |
+| Capture a website's layout and interactions for later use | [Web Reference Blueprint](https://github.com/happycloudwtf/web-reference-blueprint/blob/main/SKILL.md) | UI Consistency for adapting patterns, Accessibility for interaction checks, Documentation for reference navigation |
 | A lasting correction, decision, or finding emerges during work | [Context Memory Blueprint](https://github.com/happycloudwtf/context-memory-blueprint/blob/main/SKILL.md) | Documentation for authoritative records, Project Roadmap for next actions, Git Operations for keeping private notes local |
 
 For a real project, record the chosen skills and exact project-document links in its `AGENTS.md`, `CLAUDE.md`, or documented client entry point. Put decisions, evidence, unresolved questions, and the next action in the task record.
