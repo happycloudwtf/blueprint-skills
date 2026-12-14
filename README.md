@@ -2,7 +2,7 @@
 
 A catalog of independent, portable [Agent Skills](https://agentskills.io/specification) for designing, building, and maintaining software. This hub is documentation, not an installer or a skill bundle. Each skill lives in its own repository and can be installed independently.
 
-For repository orientation and cross-file questions, also consider the external open-source [Graphify](https://github.com/Graphify-Labs/graphify) skill. It builds a local, queryable knowledge graph and complements these task-oriented blueprints; it is not part of this collection and is not included in the 25-install command block below.
+For repository orientation and cross-file questions, also consider the external open-source [Graphify](https://github.com/Graphify-Labs/graphify) skill. It builds a local, queryable knowledge graph and complements these task-oriented blueprints; it is not part of this collection or the install block below.
 
 ## Choose a skill
 
@@ -13,7 +13,11 @@ For repository orientation and cross-file questions, also consider the external 
 | [Feature](https://github.com/happycloudwtf/feature-blueprint) | Turn an outcome into acceptance criteria, verified slices, and a release plan. | [SKILL.md](https://github.com/happycloudwtf/feature-blueprint/blob/main/SKILL.md) |
 | [API Contract](https://github.com/happycloudwtf/api-contract-blueprint) | Define caller-visible behavior, errors, versions, and compatibility. | [SKILL.md](https://github.com/happycloudwtf/api-contract-blueprint/blob/main/SKILL.md) |
 | [Data Model](https://github.com/happycloudwtf/data-model-blueprint) | Define data ownership, invariants, schema changes, and safe migrations. | [SKILL.md](https://github.com/happycloudwtf/data-model-blueprint/blob/main/SKILL.md) |
+| [SQL Query](https://github.com/happycloudwtf/sql-query-blueprint) | Write, review, tune, and safely run SQL against a known schema. | [SKILL.md](https://github.com/happycloudwtf/sql-query-blueprint/blob/main/SKILL.md) |
+| [Database Operations](https://github.com/happycloudwtf/database-operations-blueprint) | Provision, access, and restore a SQL database, with a discoverable operations record. | [SKILL.md](https://github.com/happycloudwtf/database-operations-blueprint/blob/main/SKILL.md) |
+| [Redis](https://github.com/happycloudwtf/redis-blueprint) | Decide what belongs in Redis and document key lifecycles, invalidation, and failure behavior. | [SKILL.md](https://github.com/happycloudwtf/redis-blueprint/blob/main/SKILL.md) |
 | [UI Consistency](https://github.com/happycloudwtf/ui-consistency-blueprint) | Reuse accessible interface patterns, components, and states. | [SKILL.md](https://github.com/happycloudwtf/ui-consistency-blueprint/blob/main/SKILL.md) |
+| [Design Direction](https://github.com/happycloudwtf/design-direction-blueprint) | Interview users, interpret screenshots, and record approved visual rules in `DESIGN.md`. | [SKILL.md](https://github.com/happycloudwtf/design-direction-blueprint/blob/main/SKILL.md) |
 | [Security](https://github.com/happycloudwtf/security-blueprint) | Define and verify defensive controls, trust boundaries, and access rules. | [SKILL.md](https://github.com/happycloudwtf/security-blueprint/blob/main/SKILL.md) |
 | [Documentation](https://github.com/happycloudwtf/documentation-blueprint) | Keep authoritative docs and agent navigation current; resume work without chat history. | [SKILL.md](https://github.com/happycloudwtf/documentation-blueprint/blob/main/SKILL.md) |
 | [Workflow](https://github.com/happycloudwtf/workflow-blueprint) | Model business transitions, timers, compensation, and recovery. | [SKILL.md](https://github.com/happycloudwtf/workflow-blueprint/blob/main/SKILL.md) |
@@ -37,7 +41,7 @@ For repository orientation and cross-file questions, also consider the external 
 
 ## Install the collection
 
-From your project directory, run the commands below to install all 25 skills. To install only some of them, run just the lines you need. The [Skills CLI](https://github.com/vercel-labs/skills#install-a-skill) may prompt you to choose which agents to install to.
+The collection lists 29 skills. Run the lines you need from your project directory. The [Skills CLI](https://github.com/vercel-labs/skills#install-a-skill) may prompt you to choose which agents to install to.
 
 ```bash
 npx skills add happycloudwtf/codebase-blueprint
@@ -45,7 +49,11 @@ npx skills add happycloudwtf/product-structure-blueprint
 npx skills add happycloudwtf/feature-blueprint
 npx skills add happycloudwtf/api-contract-blueprint
 npx skills add happycloudwtf/data-model-blueprint
+npx skills add happycloudwtf/sql-query-blueprint
+npx skills add happycloudwtf/database-operations-blueprint
+npx skills add happycloudwtf/redis-blueprint
 npx skills add happycloudwtf/ui-consistency-blueprint
+npx skills add happycloudwtf/design-direction-blueprint
 npx skills add happycloudwtf/security-blueprint
 npx skills add happycloudwtf/documentation-blueprint
 npx skills add happycloudwtf/workflow-blueprint
