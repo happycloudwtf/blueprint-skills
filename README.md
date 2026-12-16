@@ -27,6 +27,7 @@ For repository orientation and cross-file questions, also consider the external 
 | [Observability](https://github.com/happycloudwtf/observability-blueprint) | Standardize logs, correlation, metrics, traces, health, audit, dashboards, and alerts. | [SKILL.md](https://github.com/happycloudwtf/observability-blueprint/blob/main/SKILL.md) |
 | [Project Roadmap](https://github.com/happycloudwtf/project-roadmap-blueprint) | Maintain an explicitly needed project plan, priorities, task lifecycle, dependencies, and next action. | [SKILL.md](https://github.com/happycloudwtf/project-roadmap-blueprint/blob/main/SKILL.md) |
 | [Git Operations](https://github.com/happycloudwtf/git-operations-blueprint) | Manage commits, pushes, releases, Git access, and ignore rules without publishing private working files. | [SKILL.md](https://github.com/happycloudwtf/git-operations-blueprint/blob/main/SKILL.md) |
+| [Project Automation](https://github.com/happycloudwtf/project-automation-blueprint) | Identify repeated project tasks worth automating; create safe, documented commands that people and agents can reuse. | [SKILL.md](https://github.com/happycloudwtf/project-automation-blueprint/blob/main/SKILL.md) |
 | [Testing & Quality](https://github.com/happycloudwtf/testing-quality-blueprint) | Choose tests by risk and gather reliable evidence for acceptance and regressions. | [SKILL.md](https://github.com/happycloudwtf/testing-quality-blueprint/blob/main/SKILL.md) |
 | [CI/CD](https://github.com/happycloudwtf/ci-cd-blueprint) | Automate checks, builds, and artifact promotion with explicit delivery gates. | [SKILL.md](https://github.com/happycloudwtf/ci-cd-blueprint/blob/main/SKILL.md) |
 | [Deployment](https://github.com/happycloudwtf/deployment-blueprint) | Roll out a version, verify production health, and recover safely if it degrades. | [SKILL.md](https://github.com/happycloudwtf/deployment-blueprint/blob/main/SKILL.md) |
@@ -41,7 +42,7 @@ For repository orientation and cross-file questions, also consider the external 
 
 ## Install the collection
 
-The collection lists 29 skills. Run the lines you need from your project directory. The [Skills CLI](https://github.com/vercel-labs/skills#install-a-skill) may prompt you to choose which agents to install to.
+The collection lists 30 skills. Run the lines you need from your project directory. The [Skills CLI](https://github.com/vercel-labs/skills#install-a-skill) may prompt you to choose which agents to install to.
 
 ```bash
 npx skills add happycloudwtf/codebase-blueprint
@@ -63,6 +64,7 @@ npx skills add happycloudwtf/integration-blueprint
 npx skills add happycloudwtf/observability-blueprint
 npx skills add happycloudwtf/project-roadmap-blueprint
 npx skills add happycloudwtf/git-operations-blueprint
+npx skills add happycloudwtf/project-automation-blueprint
 npx skills add happycloudwtf/testing-quality-blueprint
 npx skills add happycloudwtf/ci-cd-blueprint
 npx skills add happycloudwtf/deployment-blueprint
