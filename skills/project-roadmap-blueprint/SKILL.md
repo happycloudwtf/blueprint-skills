@@ -162,3 +162,16 @@ Before creating or changing a roadmap item, verify:
 - [ ] The change does not create a second competing source of truth.
 
 Report the selected item, placement, state transition, reason, dependencies, exact changed paths, evidence, and next action. Do not claim completion for unverified work.
+
+
+For an Obsidian Bases view of existing task records, use [Obsidian Integration](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/obsidian-integration-blueprint/SKILL.md); derive the view from canonical task properties instead of creating a second roadmap.
+
+## Completion evidence
+
+- Link current status, dependencies, verification and next action without inventing approvals.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.
+
+
+## Optional deterministic helper
+
+For an existing machine-readable task manifest, check task IDs, dependencies, cycles, and declared completion evidence before relying on its status. Use the existing roadmap as the authority; do not create a second canonical plan merely for the checker. See [`check_roadmap.py` input, command and limits](scripts/README.md). Run only within the authorized scope; if the helper or input is unavailable, state the limitation and use the relevant manual checks.

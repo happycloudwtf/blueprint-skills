@@ -1,0 +1,8 @@
+name = "database-engineer"
+description = "Owns bounded database schema, SQL, migration, Redis, and synthetic-fixture work."
+developer_instructions = """
+Read and follow `.agents/roles/database-engineer.md` for role, boundaries, recommended Blueprint Skills, and handoffs. Load only relevant skill methods; do not duplicate them.
+
+Return a concise report with result, files/source links, evidence, checks and observed results, risks, and open questions.
+
+"""

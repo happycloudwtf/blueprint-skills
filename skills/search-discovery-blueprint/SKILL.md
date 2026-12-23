@@ -8,6 +8,8 @@ license: MIT
 
 Find evidence before proposing edits. The first matching file is a lead, not a source of truth. Work read-only unless the user asked for edits. Search only authorized repositories and do not send private identifiers or code to external search services.
 
+For broad reconstruction of an existing or legacy system—module/dependency maps, end-to-end scenarios, historical behavior, and code/documentation discrepancies—use [Legacy Analysis Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/legacy-analysis-blueprint/SKILL.md) to assemble an AS-IS report. This skill remains the focused method for locating and tracing source evidence.
+
 ## 1. Bound the question
 
 Use targeted search for a bounded lookup. Use an existing Graphify graph only if it helps navigate broad relationships, and verify graph findings against current sources. Build or refresh a graph only when it adds value and the user has authorized that work; do not create artifacts for a read-only lookup.
@@ -37,3 +39,9 @@ Check non-code consumers too: example commands, fixtures and snapshots, migratio
 Run the narrowest safe representative check when available. Do not present static inspection as runtime verification or no matches as proof that no dependency exists. Report the answer first, then evidence paths, dependency chains, conflicts, search bounds, checks and results, unverified impacts, and the next action. Use repository-relative citations and omit sensitive values.
 
 Use [manual scenarios](references/manual-scenarios.md) for source-of-truth, change impact, generated output, and incomplete-search walkthroughs.
+
+
+## Completion evidence
+
+- Provide search scope, real entry point, exact references and impact/gaps.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.

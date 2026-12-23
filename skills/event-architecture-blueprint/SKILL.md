@@ -7,6 +7,10 @@ description: Design, review, implement, and evolve asynchronous event contracts 
 
 Publish facts with explicit ownership, contracts, and delivery limits. An event reports what occurred (`OrderApproved`); a command asks an owner to act (`ApproveOrder`). An acknowledgement, retry, offset, or dead-letter entry describes delivery, not whether an order was approved. The owning domain or workflow decides business transitions; a subscriber applies its own guards and invariants. A broker, outbox, or audit trail is not an authoritative event store unless event sourcing was explicitly designed as such.
 
+Use [Runtime Lifecycle](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/runtime-lifecycle-blueprint/SKILL.md) for component-local callback/timer lifetime, cancellation and cleanup; this skill owns cross-boundary event identity, delivery, ordering, retries and replay. Use [State Integrity](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/state-integrity-blueprint/SKILL.md) when event effects must preserve a mutable business invariant across concurrent consumers; this skill still owns the event contract and delivery guarantees.
+
+Use [Data Pipeline](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/data-pipeline-blueprint/SKILL.md) for batch/ETL checkpointing, rejected rows, partial-run recovery, and aggregate reconciliation. Use this skill for event identity, delivery/acknowledgment, consumer idempotency, ordering, and replay guarantees; a pipeline handoff does not imply an event broker.
+
 ## 1. Trace the boundary and choose the smallest mechanism
 
 Before designing, trace a representative write from its transaction through serialization, routing, consumption, acknowledgements, downstream effects, and operator recovery. Name owners, known consumers, transaction boundaries, schema conventions, retention and authorization, and verify what the existing transport actually guarantees. Treat undocumented behavior as unknown. In a review, cite paths and evidence; in a design-only request, do not edit the project.
@@ -64,3 +68,9 @@ Return the boundary/ownership map, contract table with examples, durability and 
 ## Documentation and context continuity
 
 Update affected authoritative documentation and verification evidence in the same slice; do not create documentation when no claim changed. Use existing client-discovered instructions and, when needed, maintain concise links to exact skills and project sources without duplicating instructions or assuming links load skills. Before handoff or compaction, record scope, decisions, changed paths, relevant links, checks and results, open questions, and a concrete next action in the existing task record. Exclude secrets, private prompts, and unverified assumptions. On resume, read applicable instructions, the record, and relevant sources; verify important facts against current files and diff.
+
+
+## Completion evidence
+
+- Specify delivery guarantees, failure windows, compatibility and test evidence.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.

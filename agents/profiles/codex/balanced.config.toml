@@ -1,0 +1,3 @@
+# Balanced profile: leave model unset to inherit; add an effort only if desired.
+# model = "provider/model"
+# model_reasoning_effort = "medium"

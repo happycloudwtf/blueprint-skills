@@ -6,9 +6,13 @@ license: MIT
 
 # Performance Blueprint
 
+Use [Runtime Lifecycle](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/runtime-lifecycle-blueprint/SKILL.md) when the defect is lifetime, cancellation, callback accumulation or resource cleanup; this skill owns representative latency, throughput and capacity measurements. Use [Asset Pipeline](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/asset-pipeline-blueprint/SKILL.md) to trace asset format/size/delivery inputs before measuring their user-facing cost.
+
 Improve a measured user or system outcome with the smallest safe change. Performance is workload- and environment-dependent; do not promise a number from a benchmark that does not represent the supported use case.
 
 ## Scope and safety boundary
+
+Use [Cost Optimization](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/cost-optimization-blueprint/SKILL.md) when the decision is financial cost per completed outcome or a spend budget; this skill owns representative workload, latency/capacity measurement, and performance guardrails. Use both only when the change has both objectives.
 
 Start by naming the operation, actor, supported environment, resource, and outcome that matters. Inspect existing performance budgets, SLOs, benchmarks, profilers, telemetry, tests, deployment limits, and local instructions. Reuse existing harnesses and fixtures.
 
@@ -52,3 +56,9 @@ Use this structure for non-trivial work:
 Report `not run` with the reason for any unsafe, unavailable, or unrepresentative check. Never claim production impact from a local benchmark.
 
 See [manual scenarios](references/manual-scenarios.md) for disposable checks.
+
+
+## Completion evidence
+
+- Report workload, baseline, comparison, variability, trade-offs and limits.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.

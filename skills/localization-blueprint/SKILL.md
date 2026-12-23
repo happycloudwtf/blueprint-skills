@@ -90,3 +90,14 @@ Prefer one source of truth and links over copied translations. Remove stale reso
 Report the supported-locale decision, source-of-truth paths, changed surfaces, fallback and formatting behavior, compatibility/privacy risks, checks run with their environment, and unresolved translation or reviewer actions. Include concrete examples for at least one short, expanded, plural, RTL, and missing-translation case when applicable.
 
 For detailed walkthroughs, read [references/manual-scenarios.md](references/manual-scenarios.md).
+
+
+## Completion evidence
+
+- Provide locale contract, example matrix, fallback behavior and verification.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.
+
+
+## Optional deterministic helper
+
+When comparing supported JSON catalogs, check key sets and placeholder signatures before accepting changes. ICU/advanced-format limitations and translated meaning require manual verification. See [`check_translations.py` input, command and limits](scripts/README.md). Run only within the authorized scope; if the helper or input is unavailable, state the limitation and use the relevant manual checks.

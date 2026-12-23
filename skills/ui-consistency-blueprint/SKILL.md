@@ -5,6 +5,8 @@ description: Design, implement, or review consistent product UI and interaction 
 
 # UI Consistency Blueprint
 
+Use [Asset Pipeline](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/asset-pipeline-blueprint/SKILL.md) for asset source/provenance, package integrity, cache and client loading; this skill owns consistent interface components, layout and interaction behavior, not media delivery.
+
 Make the interface feel like one product while keeping it usable, accessible, and appropriate to its context. This is a decision framework, not a fixed component library or a demand for a particular aesthetic. A government service, admin tool, consumer app, game, and embedded device need different visual language; consistency means predictable meaning and behavior within each product.
 
 ## Scope and boundaries
@@ -12,6 +14,8 @@ Make the interface feel like one product while keeping it usable, accessible, an
 Use this blueprint for product UI and interaction decisions: hierarchy, layout, responsive states, typography, color and contrast, spacing, components, content states, feedback, forms, navigation, motion, and accessibility. It complements [Codebase Blueprint](https://github.com/happycloudwtf/blueprint-skills/tree/main/skills/codebase-blueprint) for file and architecture placement, [Feature Blueprint](https://github.com/happycloudwtf/blueprint-skills/tree/main/skills/feature-blueprint) for feature behavior, [Product Structure Blueprint](https://github.com/happycloudwtf/blueprint-skills/tree/main/skills/product-structure-blueprint) for what equivalent product entities share and how they vary, and [Documentation Blueprint](https://github.com/happycloudwtf/blueprint-skills/tree/main/skills/documentation-blueprint) for docs.
 
 Do not invent a complete design system for a one-off change. Do not replace product research with taste, copy a reference system blindly, or claim accessibility from color choices alone. Do not make broad visual changes without checking existing screens and user impact.
+
+When user needs, task frequency, workflow friction, or error causes are uncertain, use [UX Research Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/ux-research-blueprint/SKILL.md) to gather evidence before choosing a UI direction. This skill owns interaction and visual consistency during design and implementation; research recommendations still require product approval.
 
 Read the project's authoritative `DESIGN.md` or equivalent before applying UI rules. When a needed visual treatment is missing, conflicting, or intentionally being changed, use [Design Direction Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/design-direction-blueprint/SKILL.md) for the user decision. If it is not installed, ask directly rather than guessing. Keep implementation screenshots as verification evidence, not automatic design rules.
 
@@ -91,3 +95,9 @@ Use the scenarios relevant to the change; adapt them to the product:
 ## Documentation and context continuity
 
 Update affected authoritative documentation and verification evidence in the same slice; do not create documentation when no claim changed. Use existing client-discovered instructions and, when needed, maintain concise links to exact skills and project sources without duplicating instructions or assuming links load skills. Before handoff or compaction, record scope, decisions, changed paths, relevant links, checks and results, open questions, and a concrete next action in the existing task record. Exclude secrets, private prompts, and unverified assumptions. On resume, read applicable instructions, the record, and relevant sources; verify important facts against current files and diff.
+
+
+## Completion evidence
+
+- Provide reused patterns, affected states, observed behavior and accessibility checks.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.

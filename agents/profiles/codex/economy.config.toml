@@ -1,0 +1,3 @@
+# Economy profile: set model to a provider-compatible, lower-cost option.
+# model = "provider/model"
+model_reasoning_effort = "low"

@@ -43,3 +43,11 @@ Recover progressively: first read the project entry point and current task statu
 An installed `SKILL.md` is not a background listener and cannot guarantee invocation before automatic compaction. When the user wants continuous capture during work, put a short reminder in the instruction file the client actually loads: check for durable updates after user corrections, decisions, or significant findings; consult this skill when needed; re-read relevant saved context after a restart or compaction. Verify discovery in a fresh session. Don't install hooks or change client configuration implicitly.
 
 See [manual scenarios](references/manual-scenarios.md) for capture, classification, privacy, and recovery checks.
+
+
+When the approved context destination is an Obsidian vault, use [Obsidian Integration](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/obsidian-integration-blueprint/SKILL.md) for note links and properties. Do not opt into sync or publication implicitly.
+
+## Completion evidence
+
+- Identify the authoritative destination, provenance, scope and recovery check.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.

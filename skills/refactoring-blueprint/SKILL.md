@@ -39,3 +39,9 @@ A refactoring report should include:
 ```
 
 For review-only work, do not edit; report findings with location, preserved-behavior risk, and the smallest safe next step. See [manual scenarios](references/manual-scenarios.md).
+
+
+## Completion evidence
+
+- Record invariants, small transformations and behavioral comparison evidence.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.

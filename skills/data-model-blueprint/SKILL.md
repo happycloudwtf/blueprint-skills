@@ -9,6 +9,12 @@ license: MIT
 
 Start with who owns each fact and what must remain true, then choose how to store and expose it. Scale the output to the change: a focused review can be a short delta; a new model or breaking change needs the full blueprint. Do not select a storage engine solely to fit the examples below.
 
+When business terms, invariants, or context ownership are disputed, use [Domain Modeling](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/domain-modeling-blueprint/SKILL.md) first to establish meaning and decision owners; this skill maps confirmed meanings to stored facts, constraints, and migrations. For purpose, minimization, and subject-rights lifecycle decisions, use [Privacy Governance](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/privacy-governance-blueprint/SKILL.md); this skill specifies storage and restore mechanics, not legal interpretation.
+
+Use [State Integrity](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/state-integrity-blueprint/SKILL.md) for cross-request invariants, concurrent mutation and retry behavior; this skill owns the persisted fact model and schema constraints that may enforce those rules.
+
+For fixtures, demos, or prototypes that need safe realistic records, use [Synthetic Data Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/synthetic-data-blueprint/SKILL.md) to turn this model's invariants into reproducible scenarios. Data Model remains authoritative for ownership, relationships, lifecycle, and constraints.
+
 ## 1. Establish facts and authority
 
 - Inspect the available domain code, deployed schema or schema history, migrations, contracts, producers and consumers, queries, jobs, fixtures, and tests. Cite evidence by path or source; distinguish intended behavior from what is verified in production. For a greenfield design, derive candidate rules from concrete operations and counterexamples.
@@ -70,3 +76,9 @@ For “a person can have only one active membership per organization,” model `
 Keep table purpose, fact ownership, canonical writers, invariants and migration history in the existing schema documentation and source. Link the environment-specific [Database Operations](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/database-operations-blueprint/SKILL.md) runbook for access and restore evidence; do not duplicate addresses or access details in the schema record. For changes affecting query shape or derived data, hand the affected objects and compatibility window to [SQL Query](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/sql-query-blueprint/SKILL.md) for plan and correctness checks, and to [Redis](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/redis-blueprint/SKILL.md) for invalidation, retention and rebuild rules when Redis is involved.
 
 Update affected authoritative documentation and verification evidence in the same slice; do not create documentation when no claim changed. Use existing client-discovered instructions and, when needed, maintain concise links to exact skills and project sources without duplicating instructions or assuming links load skills. Before handoff or compaction, record scope, decisions, changed paths, relevant links, checks and results, open questions, and a concrete next action in the existing task record. Exclude secrets, private prompts, and unverified assumptions. On resume, read applicable instructions, the record, and relevant sources; verify important facts against current files and diff.
+
+
+## Completion evidence
+
+- Document invariants, enforcement, compatibility and safe migration evidence.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.

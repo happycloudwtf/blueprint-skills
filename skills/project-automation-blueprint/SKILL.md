@@ -53,3 +53,9 @@ Replace avoidable repetition with small, understandable project commands. Treat 
 - If authorization, target identity, credentials source, recovery, or side effects are unclear, stop before implementation or execution of the consequential operation and ask for the missing decision.
 - If a command can succeed partially across multiple repositories or targets, report each outcome and stop according to the agreed policy; never report overall success while a target is unresolved.
 - If help, preview, fixtures, or documentation links do not match actual behavior, fix them before declaring the automation ready.
+
+
+## Completion evidence
+
+- Provide safe command contract, dry-run or scope guard, tested outputs and discovery path.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.

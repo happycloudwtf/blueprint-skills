@@ -6,6 +6,8 @@ license: MIT
 
 # Redis Blueprint
 
+Use [State Integrity](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/state-integrity-blueprint/SKILL.md) when a cache/Redis mutation participates in a business invariant across retries or multiple stores; this skill owns Redis keys, commands, TTL, eviction and cache consistency mechanics.
+
 ## 1. Justify Redis and classify the workload
 
 Inspect the application, authoritative storage, existing configuration and measured bottleneck or coordination need. Compare no Redis, query/index improvements, local cache, SQL, and a dedicated broker as applicable. Record the decision even when Redis is not needed. For each candidate, ask what happens if a key expires, is evicted, is stale, is lost on failover, or Redis is unreachable.
@@ -36,3 +38,9 @@ In read-only or advice-only mode, leave project records and systems unchanged an
 Update the existing runbook and key catalog immediately when a decision or meaningful finding is confirmed. If none exists and project edits are in scope, adapt [the Redis record template](assets/redis-record.template.md). Link exact paths from the existing documentation index or agent entry point, including the SQL tables/migrations where they are authoritative. Keep observations, approved decisions and pending checks distinct. Record the approved role/access process, evidence date, owner, and next action. Keep restricted endpoints in approved private documentation; store credentials only via approved secret or identity mechanisms. Never include credential-bearing URIs, raw key values, or customer data. If no safe record is writable, report that persistence is blocked and ask where to save it.
 
 Use [Documentation](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/documentation-blueprint/SKILL.md) and [Context Memory](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/context-memory-blueprint/SKILL.md) as optional companions. Read back the canonical record and pointer; on resume, reread them and recheck the environment and mutable facts before acting. Links aid discovery; no other skill is required.
+
+
+## Completion evidence
+
+- Provide key contract, invalidation, failure/expiry cases and verification.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.

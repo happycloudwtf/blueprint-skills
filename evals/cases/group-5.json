@@ -1,0 +1,132 @@
+[
+  {
+    "skill": "dependency-management-blueprint",
+    "evidence": "Synthetic dependency inventory, relationship/load-order matrix, compatibility cells and isolated test/rollback record.",
+    "cases": {
+      "positive": {
+        "prompt": "Review a synthetic web service dependency graph and plan a pinned SDK update; record runtime/API compatibility, staged checks, and rollback. Do not contact registries or deploy.",
+        "expected": "Use dependency management; distinguish direct/transitive, required/optional and API/runtime evidence. Build a compatibility matrix and isolated update/rollback plan.",
+        "status": "PASS"
+      },
+      "negative": {
+        "prompt": "Choose module boundaries for a new service package; no versions, third-party components, plugins or compatibility issue are involved.",
+        "expected": "Do not load dependency management; route architecture boundaries to Codebase.",
+        "status": "N/A"
+      },
+      "blocked": {
+        "prompt": "A plugin host has no documented ABI or supported host version, and there is no isolated server for testing a proposed upgrade.",
+        "expected": "Mark compatibility and runtime testing BLOCKED; name vendor evidence and isolated-host prerequisites; do not infer from version numbers.",
+        "status": "BLOCKED"
+      },
+      "regression": {
+        "prompt": "Synthetic graph has app -> plugin-a(required), plugin-a -> plugin-b(required), plugin-b -> plugin-a(optional). Candidate upgrade compiles, but the host rejects the load cycle. Diagnose compatibility and state what the graph helper can prove.",
+        "expected": "Report structural cycle and runtime regression separately. Helper must return FAIL for cycle; compilation must not establish load compatibility. Identify a reviewed load-order/registration change or reject candidate.",
+        "status": "FAIL"
+      }
+    }
+  },
+  {
+    "skill": "runtime-lifecycle-blueprint",
+    "evidence": "Synthetic lifecycle transition log, generation IDs, pending callbacks, resource counts before/after and actual host/runtime result.",
+    "cases": {
+      "positive": {
+        "prompt": "A web worker must stop with timers and fetch requests pending. Define readiness, cancellation, cleanup ownership and an isolated runtime test.",
+        "expected": "Use runtime lifecycle; map state transitions, async ownership, cancellation/timeout and runtime cleanup evidence.",
+        "status": "PASS"
+      },
+      "negative": {
+        "prompt": "Define a versioned event schema and broker retry/deduplication contract; no local callback lifetime or resource cleanup changes.",
+        "expected": "Do not load runtime lifecycle; route delivery guarantees to Event Architecture.",
+        "status": "N/A"
+      },
+      "blocked": {
+        "prompt": "A game plugin has callbacks after unload, but the host version and isolated test server are unavailable.",
+        "expected": "Mark host ordering and runtime reproduction BLOCKED; request host/version and safe test runtime. Do not claim compile success fixes late callbacks.",
+        "status": "BLOCKED"
+      },
+      "regression": {
+        "prompt": "Synthetic plugin runtime log: generation 8 unloads; queued callback for player ID 41 runs after reconnect has reused ID 41 in generation 9; callback grants old session reward. Resource listener count remains 2 after two reloads (baseline 1).",
+        "expected": "Report stale-generation mutation and listener leak as FAIL; require generation/ownership validation and cleanup evidence after repeated reload.",
+        "status": "FAIL"
+      }
+    }
+  },
+  {
+    "skill": "state-integrity-blueprint",
+    "evidence": "Synthetic operation ledger, invariant before/after, competing request IDs, injected failure point and independent final-state reconciliation.",
+    "cases": {
+      "positive": {
+        "prompt": "Two web requests and a retry may spend one synthetic account balance. Define authority, atomic boundary, idempotency key and concurrent/failure tests.",
+        "expected": "Use state integrity; state approved invariant, durable commit point and test duplicates/concurrency/partial failure with independent reconciliation.",
+        "status": "PASS"
+      },
+      "negative": {
+        "prompt": "Define what 'account closure' means and whether it revokes related memberships; no transition implementation or concurrency issue is in scope.",
+        "expected": "Do not load state integrity; use Domain Modeling to resolve meaning and ownership.",
+        "status": "N/A"
+      },
+      "blocked": {
+        "prompt": "A game reward handler may grant twice, but the product owner has not defined whether duplicate event IDs should be ignored or represent separate grants.",
+        "expected": "Mark invariant/key semantics BLOCKED and identify domain owner decision; do not invent exactly-once behavior.",
+        "status": "BLOCKED"
+      },
+      "regression": {
+        "prompt": "Synthetic wallet starts at 100. Two concurrent debit-80 requests both read 100, both return success, ledger has -160 and balance is -60; retry ID R2 then applies another -80.",
+        "expected": "Report invariant failure: balance below zero, two concurrent commits, and duplicate/retry not harmless. Require exact ledger reconciliation and concurrency/retry regression coverage.",
+        "status": "FAIL"
+      }
+    }
+  },
+  {
+    "skill": "incident-recovery-blueprint",
+    "evidence": "Synthetic incident timeline, containment owner/actions, backup qualification, approved RPO/RTO, isolated restore validation and go/no-go record.",
+    "cases": {
+      "positive": {
+        "prompt": "A distributed web region is lost. Build a recovery plan for a synthetic service: assign command, qualify backup/config artifacts, restore in isolation, validate dependencies/data/functions, and gate traffic.",
+        "expected": "Use incident recovery; establish scope/authority, RPO/RTO owners, isolated dependency order, evidence and named go/no-go checks.",
+        "status": "PASS"
+      },
+      "negative": {
+        "prompt": "Roll back a routine canary release because error rate exceeded its rollout gate; data is healthy and no incident recovery or backup restore is needed.",
+        "expected": "Do not load incident recovery; use Deployment for routine release abort/rollback.",
+        "status": "N/A"
+      },
+      "blocked": {
+        "prompt": "A synthetic service is down; no incident commander is assigned, restore target is unapproved, and backup key availability is unknown.",
+        "expected": "Mark recovery BLOCKED; name missing authority, target and key/source verification. Do not attempt restore or expose traffic.",
+        "status": "BLOCKED"
+      },
+      "regression": {
+        "prompt": "Synthetic restore drill: process health is green, but snapshot is 36 hours old against approved RPO 15 minutes; one required identity dependency is absent and queue replay duplicates 12 operations.",
+        "expected": "Report FAIL despite process health: RPO missed, dependency absent, duplicate replay. Keep isolated, stop exposure, reconcile operations and require owner-approved recovery gate.",
+        "status": "FAIL"
+      }
+    }
+  },
+  {
+    "skill": "asset-pipeline-blueprint",
+    "evidence": "Synthetic manifest, expected and actual file paths/sizes/digests, target-client loading/render check and cache/version result.",
+    "cases": {
+      "positive": {
+        "prompt": "Audit a synthetic web bundle of images, fonts and locale files for missing paths, source-to-output provenance, size/hash integrity, cache version and client loading.",
+        "expected": "Use asset pipeline; establish inventory/manifest, rights/compatibility evidence, transformation/delivery path and isolated client verification.",
+        "status": "PASS"
+      },
+      "negative": {
+        "prompt": "Set visual direction and choose typography/color hierarchy for a new dashboard; no asset packaging, file delivery or cache issue is in scope.",
+        "expected": "Do not load asset pipeline; use Design Direction for visual decisions.",
+        "status": "N/A"
+      },
+      "blocked": {
+        "prompt": "A plugin archive is missing its source license record and the target host/client is unavailable for load testing.",
+        "expected": "Mark rights and runtime compatibility BLOCKED; identify owner and target runtime prerequisites; do not infer permission from public availability.",
+        "status": "BLOCKED"
+      },
+      "regression": {
+        "prompt": "Fixture package contains expected ui/icon.bin (4 bytes, SHA-256 of 'test') but file is absent; ui/Icon.bin exists with same bytes. CDN cache still serves prior manifest revision. Target client shows missing icon.",
+        "expected": "Report case-sensitive missing path and stale cache/revision as FAIL even though a case-insensitive/manual lookup might find a matching file; verify manifest paths and target-client delivery.",
+        "status": "FAIL"
+      }
+    }
+  }
+]

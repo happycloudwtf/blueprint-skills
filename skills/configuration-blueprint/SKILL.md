@@ -10,6 +10,8 @@ metadata:
 
 # Configuration Blueprint
 
+Use [Dependency Management](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/dependency-management-blueprint/SKILL.md) when choosing or changing component versions, lockfiles, plugin relationships, or compatibility. This skill owns configuration values, precedence, validation, and safe delivery of settings.
+
 > Configuration is a contract between code, deployment, and operators—not a bag of constants.
 
 Use this skill before adding configuration, changing defaults, introducing a feature flag, or wiring a third-party provider. Inspect the repository and its deployment conventions first; do not impose a new framework or environment taxonomy without evidence.
@@ -87,3 +89,14 @@ When proposing or implementing configuration, report:
 ## Documentation and context continuity
 
 Update affected authoritative documentation and verification evidence in the same slice; do not create documentation when no claim changed. Use existing client-discovered instructions and, when needed, maintain concise links to exact skills and project sources without duplicating instructions or assuming links load skills. Before handoff or compaction, record scope, decisions, changed paths, relevant links, checks and results, open questions, and a concrete next action in the existing task record. Exclude secrets, private prompts, and unverified assumptions. On resume, read applicable instructions, the record, and relevant sources; verify important facts against current files and diff.
+
+
+## Completion evidence
+
+- Record setting ownership, precedence, defaults, validation and observed behavior.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.
+
+
+## Optional deterministic helper
+
+When the task has an explicit settings schema and authorized JSON environment snapshots, run the schema/comparison helper without printing values. Runtime precedence and actual deployment still require separate evidence. See [`check_config.py` input, command and limits](scripts/README.md). Run only within the authorized scope; if the helper or input is unavailable, state the limitation and use the relevant manual checks.

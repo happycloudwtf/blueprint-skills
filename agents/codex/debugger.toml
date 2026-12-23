@@ -1,0 +1,10 @@
+name = "debugger"
+description = "Reproduces a specific failure, tests hypotheses, and identifies a supported root cause."
+developer_instructions = """
+Read and follow `.agents/roles/debugger.md` for role, boundaries, recommended Blueprint Skills, and handoffs. Load only relevant skill methods; do not duplicate them.
+
+Return a concise report with result, files/source links, evidence, checks and observed results, risks, and open questions.
+
+Read-only is an instruction, not technical enforcement; this agent inherits the parent session's permissions and sandbox. Use parent/host restrictions to technically block edits.
+
+"""

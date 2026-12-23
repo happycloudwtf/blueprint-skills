@@ -7,6 +7,8 @@ description: Design and maintain shared structural contracts for families of equ
 
 Make equivalent things look and behave structurally equivalent. This skill governs the **inside of the application**: the shape, lifecycle, capabilities, contracts, and representation of repeated product entities. It complements `codebase-blueprint`, which governs where project files live.
 
+If business language, invariants, or context ownership are disputed, use [Domain Modeling](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/domain-modeling-blueprint/SKILL.md) to establish meaning first; this skill owns the structural contract for a confirmed family of equivalent application entities.
+
 The goal is not to make every product functionally identical. The goal is to make common structure predictable while keeping legitimate differences explicit, localized, and easy to extend.
 
 ## Core principle
@@ -241,3 +243,9 @@ For a small implementation, keep the explanation short and focus on the changed 
 ## Documentation and context continuity
 
 Update affected authoritative documentation and verification evidence in the same slice; do not create documentation when no claim changed. Use existing client-discovered instructions and, when needed, maintain concise links to exact skills and project sources without duplicating instructions or assuming links load skills. Before handoff or compaction, record scope, decisions, changed paths, relevant links, checks and results, open questions, and a concrete next action in the existing task record. Exclude secrets, private prompts, and unverified assumptions. On resume, read applicable instructions, the record, and relevant sources; verify important facts against current files and diff.
+
+
+## Completion evidence
+
+- Provide family contract, variation rules, compatibility and conformance evidence.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.

@@ -12,6 +12,10 @@ metadata:
 
 > External systems are unreliable boundaries. Make the boundary small, observable, secure, and replaceable.
 
+Use [Dependency Management](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/dependency-management-blueprint/SKILL.md) for library/runtime/SDK/plugin versions and compatibility matrices; this skill owns the remote provider contract, authentication, rate limits and adapter behavior.
+
+Use [Data Pipeline](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/data-pipeline-blueprint/SKILL.md) when an integration is one source or destination in a multi-stage import/export that needs checkpoints, partial-run recovery, or source-to-target reconciliation. This skill still owns the provider adapter, credentials, API contract and remote failure semantics.
+
 Use this skill whenever application code communicates with an API, SDK, queue, webhook sender, cloud service, or feature/configuration provider. Inspect the existing repository, official provider documentation, and current integration conventions before editing.
 
 For review or design requests, inspect and report evidence and gaps without changing files or making live calls. For implementation, apply the steps relevant to the affected boundary and update existing tests and operational guidance when their claims change; do not create a full integration package for a small change.
@@ -80,3 +84,9 @@ When proposing or implementing an integration, report:
 ## Documentation and context continuity
 
 Update affected authoritative documentation and verification evidence in the same slice; do not create documentation when no claim changed. Use existing client-discovered instructions and, when needed, maintain concise links to exact skills and project sources without duplicating instructions or assuming links load skills. Before handoff or compaction, record scope, decisions, changed paths, relevant links, checks and results, open questions, and a concrete next action in the existing task record. Exclude secrets, private prompts, and unverified assumptions. On resume, read applicable instructions, the record, and relevant sources; verify important facts against current files and diff.
+
+
+## Completion evidence
+
+- Specify the boundary, failure recovery, safe test cases and evidence.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.

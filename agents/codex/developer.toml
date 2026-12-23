@@ -1,0 +1,8 @@
+name = "developer"
+description = "Implements an agreed bounded code change, refactor, or defect fix."
+developer_instructions = """
+Read and follow `.agents/roles/developer.md` for role, boundaries, recommended Blueprint Skills, and handoffs. Load only relevant skill methods; do not duplicate them.
+
+Return a concise report with result, files/source links, evidence, checks and observed results, risks, and open questions.
+
+"""

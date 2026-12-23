@@ -1,6 +1,6 @@
 # Blueprint Skills Catalog
 
-The collection contains 31 independent, portable [Agent Skills](https://agentskills.io/specification). Each skill is packaged in `skills/<skill-name>/` with its own `SKILL.md` and supporting files. Select one primary skill for a task; use companion skills only at their specific decision boundaries. Links between skills are navigation, not installation or runtime dependencies.
+The collection contains 47 independent, portable [Agent Skills](https://agentskills.io/specification). Each skill is packaged in `skills/<skill-name>/` with its own `SKILL.md` and supporting files. Select one primary skill for a task; use companion skills only at their specific decision boundaries. Links between skills are navigation, not installation or runtime dependencies.
 
 | Skill | Use it to decide | Instructions |
 | --- | --- | --- |
@@ -35,6 +35,22 @@ The collection contains 31 independent, portable [Agent Skills](https://agentski
 | [Context Memory Blueprint](skills/context-memory-blueprint) | What to retain, where to save it, and how to recover it after compaction | [SKILL.md](skills/context-memory-blueprint/SKILL.md) |
 | [Web Reference Blueprint](skills/web-reference-blueprint) | How to capture a site's layout, delivered code, and interactions for later reference | [SKILL.md](skills/web-reference-blueprint/SKILL.md) |
 | [Project Specification Blueprint](skills/project-specification-blueprint) | How to synthesize project evidence and agreed needs into an implementation-ready, traceable specification | [SKILL.md](skills/project-specification-blueprint/SKILL.md) |
+| [Legacy Analysis Blueprint](skills/legacy-analysis-blueprint) | How to reconstruct verified AS-IS behavior, dependencies, and migration-relevant evidence | [SKILL.md](skills/legacy-analysis-blueprint/SKILL.md) |
+| [Debugging Blueprint](skills/debugging-blueprint) | How to reproduce and diagnose a specific failure with controlled hypotheses | [SKILL.md](skills/debugging-blueprint/SKILL.md) |
+| [Agent Orchestration Blueprint](skills/agent-orchestration-blueprint) | How to delegate bounded independent work and verify integrated results | [SKILL.md](skills/agent-orchestration-blueprint/SKILL.md) |
+| [Synthetic Data Blueprint](skills/synthetic-data-blueprint) | How to generate safe, deterministic, relational synthetic records for tests and demos | [SKILL.md](skills/synthetic-data-blueprint/SKILL.md) |
+| [UX Research Blueprint](skills/ux-research-blueprint) | How to research user needs, workflow friction, and evidence-backed usability improvements | [SKILL.md](skills/ux-research-blueprint/SKILL.md) |
+| [Skill Validation Blueprint](skills/skill-validation-blueprint) | How to assess skill activation, method completeness, portability and behavioral evidence without duplicating validators | [SKILL.md](skills/skill-validation-blueprint/SKILL.md) |
+| [Domain Modeling Blueprint](skills/domain-modeling-blueprint) | What business terms, concepts, invariants and context boundaries mean before technical representation | [SKILL.md](skills/domain-modeling-blueprint/SKILL.md) |
+| [Data Pipeline Blueprint](skills/data-pipeline-blueprint) | How imports/exports/ETL handle validation, checkpoints, retries, partial failure and reconciliation | [SKILL.md](skills/data-pipeline-blueprint/SKILL.md) |
+| [Privacy Governance Blueprint](skills/privacy-governance-blueprint) | Why sensitive data is processed, minimized, accessed, retained, de-identified and deleted | [SKILL.md](skills/privacy-governance-blueprint/SKILL.md) |
+| [Cost Optimization Blueprint](skills/cost-optimization-blueprint) | How to measure cost per completed outcome and compare optimizations against quality guardrails | [SKILL.md](skills/cost-optimization-blueprint/SKILL.md) |
+| [Dependency Management Blueprint](skills/dependency-management-blueprint) | How to inventory dependency graphs and verify version, API, ABI, plugin and service compatibility | [SKILL.md](skills/dependency-management-blueprint/SKILL.md) |
+| [Runtime Lifecycle Blueprint](skills/runtime-lifecycle-blueprint) | How to manage initialization, async work, cancellation, reload, reconnect and runtime cleanup | [SKILL.md](skills/runtime-lifecycle-blueprint/SKILL.md) |
+| [State Integrity Blueprint](skills/state-integrity-blueprint) | How to preserve approved mutable-state invariants under races, retries, duplicates and partial failure | [SKILL.md](skills/state-integrity-blueprint/SKILL.md) |
+| [Incident Recovery Blueprint](skills/incident-recovery-blueprint) | How to contain incidents and restore verified services/data under approved RPO/RTO | [SKILL.md](skills/incident-recovery-blueprint/SKILL.md) |
+| [Asset Pipeline Blueprint](skills/asset-pipeline-blueprint) | How to inventory, build, validate, cache and verify client delivery of application resources | [SKILL.md](skills/asset-pipeline-blueprint/SKILL.md) |
+| [Obsidian Integration Blueprint](skills/obsidian-integration-blueprint) | How to connect canonical project documents with optional official Obsidian skills, derived views, and authorized pinned setup | [SKILL.md](skills/obsidian-integration-blueprint/SKILL.md) |
 
 ## Combining skills
 
@@ -42,4 +58,8 @@ Start with the immediate task, not the entire catalog. For a feature spanning se
 
 See the [collection guide](GUIDE.md) for routing suggestions, examples, and manual smoke checks. For project work, link the selected skill and the exact project records from the project's instruction entry point.
 
+For project-scoped OpenCode and Codex role configurations, see the separate [Blueprint Agent Collection](agents/README.md). Agents route work to skills; they do not replace or bundle skill methods.
+
 For large or new-project specification work, start with Project Specification, then consult Documentation for source authority, Feature for implementation slices, Codebase for structure, Project Roadmap for approved sequencing, and only the domain skills affected by the requirements.
+
+For a legacy-system specification, first establish verified AS-IS behavior with Legacy Analysis; use UX Research for actual user workflows, Project Specification to reconcile evidence with approved needs, then Feature and domain skills for implementation. Debugging handles one concrete failure, Synthetic Data supplies safe fixtures, and Agent Orchestration coordinates only work that can genuinely proceed independently.

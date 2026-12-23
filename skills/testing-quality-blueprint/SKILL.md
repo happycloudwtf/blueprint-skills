@@ -8,6 +8,12 @@ license: MIT
 
 Create a testing strategy that gives the team useful confidence about user and business behavior, not a vanity coverage number. Adapt to the repository's language, framework, architecture, risk, and delivery constraints; do not introduce a mandatory tool or test ratio.
 
+Use [Debugging Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/debugging-blueprint/SKILL.md) when a specific failing behavior needs reproduction and root-cause diagnosis. This skill owns broader test selection, fixture safety, coverage by risk, and verification evidence.
+
+Use [Skill Validation](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/skill-validation-blueprint/SKILL.md) when the artifact being tested is an Agent Skill or its activation/instruction behavior; this skill remains the owner of application test strategy. Run the collection's existing validators and evaluation harness rather than implementing a parallel checker.
+
+Use [Runtime Lifecycle](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/runtime-lifecycle-blueprint/SKILL.md) to define host-level lifecycle evidence, [State Integrity](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/state-integrity-blueprint/SKILL.md) for the approved invariant and adversarial concurrency/failure cases, and [Asset Pipeline](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/asset-pipeline-blueprint/SKILL.md) for resource manifest plus target-client checks. This skill owns broader risk-to-test selection and evidence classification.
+
 ## 1. Establish the quality contract
 
 - Identify users, critical journeys, domain invariants, compatibility promises, failure consequences, and regulatory or accessibility obligations.
@@ -42,7 +48,7 @@ Treat coverage as evidence about tested behavior, not a release target by itself
 
 ## 4. Make test data and environments safe
 
-Use minimal synthetic or appropriately de-identified data. Define ownership, creation, reset, retention, and cleanup. Never place production secrets or unnecessary personal data in fixtures, logs, artifacts, or test reports. Make destructive tests explicitly opt-in and sandboxed; do not test against systems or accounts without authorization.
+Use minimal synthetic or appropriately de-identified data. Define ownership, creation, reset, retention, and cleanup. Never place production secrets or unnecessary personal data in fixtures, logs, artifacts, or test reports. Use [Synthetic Data Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/synthetic-data-blueprint/SKILL.md) when linked, reproducible scenario datasets need deliberate construction. Make destructive tests explicitly opt-in and sandboxed; do not test against systems or accounts without authorization.
 
 Document environment assumptions and dependency versions. Prefer hermetic fixtures for fast tests and production-like topology only where it proves a relevant risk. For external services, use fakes, emulators, or test tenants with explicit limits; add a small real-boundary check when emulator fidelity is uncertain.
 
@@ -64,3 +70,9 @@ Keep test commands reproducible locally and in automation. Define selection and 
 For a [Feature](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/feature-blueprint/SKILL.md) with acceptance-criterion IDs, map each tested criterion to its check and actual result/evidence or gap in the existing feature record when edits are allowed. Otherwise report the mapping in the response. Do not create a parallel plan or count a planned check as a pass.
 
 Do not perform offensive security activity, exploit development, credential discovery, or testing of systems without authorization. Use the [manual scenarios](references/manual-scenarios.md) for a stack-neutral smoke review. See the [README](README.md) for sources and companions.
+
+
+## Completion evidence
+
+- Provide risk-to-test mapping, exact commands, observed outcomes and untested gaps.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.

@@ -7,6 +7,8 @@ description: Design and review project architecture and codebase organization ac
 
 Design the project before expanding the codebase. A good architecture makes the next change obvious: a developer or agent should be able to predict where a file belongs, what it may import, and which documentation must change.
 
+Use [Dependency Management](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/dependency-management-blueprint/SKILL.md) when the question is about third-party/runtime/plugin versions, compatibility, or safe upgrades; this skill owns module boundaries, dependency direction and repository structure.
+
 This is a decision framework, not a fixed folder template. Do not force web conventions onto a CLI, library, data pipeline, game, embedded system, or monorepo. Prefer the smallest structure that creates clear boundaries and can grow without a disruptive rewrite.
 
 ## Operating mode
@@ -154,3 +156,11 @@ Keep implementation-focused tasks implementation-focused; provide the full forma
 ## Documentation and context continuity
 
 Update affected authoritative documentation and verification evidence in the same slice; do not create documentation when no claim changed. Use existing client-discovered instructions and, when needed, maintain concise links to exact skills and project sources without duplicating instructions or assuming links load skills. Before handoff or compaction, record scope, decisions, changed paths, relevant links, checks and results, open questions, and a concrete next action in the existing task record. Exclude secrets, private prompts, and unverified assumptions. On resume, read applicable instructions, the record, and relevant sources; verify important facts against current files and diff.
+
+
+For an Obsidian Canvas representation of the architecture, consult [Obsidian Integration](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/obsidian-integration-blueprint/SKILL.md). Link the canonical module records and distinguish verified from proposed dependency edges.
+
+## Completion evidence
+
+- Provide a map, boundary rationale, dependency checks and exact affected paths.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.

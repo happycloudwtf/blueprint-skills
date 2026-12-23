@@ -12,6 +12,8 @@ Make the affected task operable, understandable, perceivable, and robust for the
 
 This blueprint owns accessibility requirements, semantics, interaction alternatives, assistive-technology behavior, and evidence. It does not create a visual language or solve general UI consistency; use [UI Consistency Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/ui-consistency-blueprint/SKILL.md) for shared patterns and visual system decisions. It does not replace [Feature Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/feature-blueprint/SKILL.md) for feature scope/release planning, [Performance Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/performance-blueprint/SKILL.md) for performance evidence, or [Security Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/security-blueprint/SKILL.md) for identity and threat policy. Accessibility is a release constraint, not an optional polish pass.
 
+Use [UX Research Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/ux-research-blueprint/SKILL.md) when the question is how people with disabilities experience a workflow or which user needs should inform a design. This skill remains responsible for accessibility criteria and conformance evidence.
+
 ## Workflow
 
 1. **Define the user task and target.** Name actor, task, affected states, platform, assistive technology assumptions, supported input modes, and required standard, version, level, and evaluation scope. For native UI use the applicable platform accessibility APIs and requirements; do not assume web-specific techniques apply. If the target is unknown, record it as unconfirmed and report scoped findings. Formal web conformance concerns full pages and complete processes at the declared level, not a component spot check, a scanner score, or a single assistive technology combination. Seek user testing with people with disabilities when risk or importance warrants it.
@@ -41,3 +43,9 @@ This blueprint owns accessibility requirements, semantics, interaction alternati
 ```
 
 See [manual scenarios](references/manual-scenarios.md).
+
+
+## Completion evidence
+
+- Document an observable keyboard/assistive-technology journey, environment, findings and actual checks.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.

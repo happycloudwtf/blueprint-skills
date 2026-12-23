@@ -6,6 +6,8 @@ license: MIT
 
 # Database Operations Blueprint
 
+Use [State Integrity](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/state-integrity-blueprint/SKILL.md) to define business invariants, concurrency cases, idempotency and independent reconciliation. This skill owns database-specific access, operational safety, backup/restore mechanics and target runbooks.
+
 ## 1. Identify the service and scope
 
 Read existing project instructions, infrastructure definitions, configuration references, schema/migrations and runbooks. Identify engine/version, local/staging/production boundaries, data sensitivity, expected load, ownership, access policy, availability, acceptable data loss (RPO), and recovery time (RTO). Distinguish proposal, provisioning, and operational change. Do not make live changes or open network access on the strength of a planning request.
@@ -35,3 +37,9 @@ Update the existing authoritative runbook/inventory as soon as a service, endpoi
 Store real endpoint/port, private URLs and topology only in an approved access-controlled destination when sensitive. Public/shared docs may include safe service aliases and a pointer to the restricted record and approved access process. Never write passwords, tokens, private keys, credential-bearing DSNs, dumps or personal data into docs, instructions or Git. Use approved secret management or short-lived identity; record only safe references. If no appropriate writable destination exists, report exactly what was not saved and ask where to put it.
 
 Use [Documentation](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/documentation-blueprint/SKILL.md) and [Context Memory](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/context-memory-blueprint/SKILL.md) as optional companions. Link the record from the existing agent entry point or docs index when authorized. Record source/date, decided versus verified versus pending, blocker, and next action. Read back the pointer and entry. On restart, compaction, or handoff, follow the pointer, check the environment and revalidate mutable access facts before acting. Do not treat a saved endpoint as authorization to connect.
+
+
+## Completion evidence
+
+- Identify environment, safe access, restore evidence and remaining operating gaps.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.

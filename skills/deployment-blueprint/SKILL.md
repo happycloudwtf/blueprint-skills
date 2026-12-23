@@ -6,6 +6,8 @@ license: MIT
 
 # Deployment Blueprint
 
+Use [Incident Recovery](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/incident-recovery-blueprint/SKILL.md) when a disruption requires cross-system service/data restoration, evidence preservation or isolated recovery. This skill owns routine release identity, rollout, health gates and rollback; traffic reversal alone is not incident recovery.
+
 Control exposure, verify user-visible health, and make recovery possible before changing a runtime. A green build permits consideration of a release; it does not prove that the deployed service is healthy.
 
 ## 1. Establish release identity and authority
@@ -46,3 +48,9 @@ For each step verify actual running versions/config, route or cohort size, and a
 Rehearse both healthy and failed release paths in a disposable or authorized representative environment. Include missing telemetry, mixed-version state and recovery after partial progress as applicable. Record versions, target, timestamps, actor/approval, exposure changes, health and recovery evidence, open risks, and the next responsible owner. Label staging evidence and untested production assumptions separately. Link the actual runbook and dashboards for future operators. Keep all verification authorized and non-destructive; this skill does not cover offensive security activity.
 
 Use the [manual scenarios](references/manual-scenarios.md) for smoke review and the [README](README.md) for sources and companion skills.
+
+
+## Completion evidence
+
+- Provide release identity, authorization, measured stop conditions and recovery evidence.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.

@@ -7,6 +7,8 @@ description: Design, implement, review, and evolve business workflows with meani
 
 Design the business process before choosing its runner. A workflow is the durable, observable business state and its allowed transitions; a job is an execution attempt; an event is a message crossing a boundary. Do not use a broker event name as the source of truth for current business state.
 
+Use [Domain Modeling](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/domain-modeling-blueprint/SKILL.md) when terms, business invariants, or domain ownership are unclear; this skill owns executable process states, transitions, timers, compensation, and recovery after those meanings are confirmed.
+
 ## Scope and guardrails
 
 Use this blueprint for workflows that can pause, resume, retry, compensate, or outlive a request. It applies to synchronous flows too when they have meaningful states or failure recovery. Do not introduce a workflow engine, event store, queue, or distributed transaction merely because the diagram looks sophisticated. First inspect the existing database, worker, scheduler, API, transaction, and test conventions.
@@ -115,3 +117,9 @@ When asked to design or review a workflow, return: (1) scope and owner, (2) stat
 ## Documentation and context continuity
 
 Update affected authoritative documentation and verification evidence in the same slice; do not create documentation when no claim changed. Use existing client-discovered instructions and, when needed, maintain concise links to exact skills and project sources without duplicating instructions or assuming links load skills. Before handoff or compaction, record scope, decisions, changed paths, relevant links, checks and results, open questions, and a concrete next action in the existing task record. Exclude secrets, private prompts, and unverified assumptions. On resume, read applicable instructions, the record, and relevant sources; verify important facts against current files and diff.
+
+
+## Completion evidence
+
+- Provide state model, invariants, failure/recovery transitions and executed checks.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.

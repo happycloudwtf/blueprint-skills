@@ -14,6 +14,10 @@ Deliver an observable improvement without breaking behavior people or systems al
 
 ## Choose the depth and stop point
 
+For a legacy system whose current behavior or user workflows are not yet verified, use [Legacy Analysis Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/legacy-analysis-blueprint/SKILL.md) for the technical AS-IS baseline and [UX Research Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/ux-research-blueprint/SKILL.md) for direct user evidence. Return here once the desired outcome can be scoped and accepted.
+
+When implementation spans independent areas with clear file ownership, use [Agent Orchestration Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/agent-orchestration-blueprint/SKILL.md) to coordinate contributors. Keep acceptance and integration responsibility in this feature record.
+
 For a project-wide specification or a large evidence set whose current behavior and requirements have not yet been reconciled, start with [Project Specification Blueprint](https://github.com/happycloudwtf/blueprint-skills/tree/main/skills/project-specification-blueprint). Use this skill after the baseline is understood to define feature scope, vertical slices, acceptance evidence, and release/recovery planning.
 
 - **Plan only:** Inspect and propose; do not edit implementation or execute rollout or rollback. For review, report evidence-backed findings and what would block acceptance or release.
@@ -101,3 +105,9 @@ Sequence, exposure, go/no-go signals, rollback trigger/action/recovery check, ow
 ## Status and next action
 What is implemented, verified, or released; blockers, approvals, and follow-ups.
 ```
+
+
+## Completion evidence
+
+- Link outcome, approved scope, acceptance criteria, observed checks and release conditions.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.

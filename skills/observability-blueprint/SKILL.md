@@ -5,6 +5,8 @@ description: Design, implement, or review consistent observability for an applic
 
 # Observability Blueprint
 
+Use [Runtime Lifecycle](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/runtime-lifecycle-blueprint/SKILL.md) to define lifecycle ownership and stale-work handling; this skill owns signal shape, privacy-safe instrumentation and operational alerts. Use [Incident Recovery](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/incident-recovery-blueprint/SKILL.md) to specify what restored-service and data gates those signals must prove.
+
 Make user impact visible and failures diagnosable without exposing sensitive data or making telemetry a critical dependency of ordinary requests.
 
 ## 1. Start with an operational question
@@ -61,3 +63,9 @@ Include `entityId` only if policy permits it and it aids diagnosis. Allowlist fi
 5. In the project's existing `AGENTS.md`, `CLAUDE.md`, or client-specific entry point, route recurring observability tasks to this exact `SKILL.md` and the actual project contract/runbook paths or sections. These are navigation links, not automatic installation. Record decisions, commands/results, gaps, and next action in the current plan, issue, or PR. After handoff or context compaction, read those pointers and verify against the current files rather than relying on chat.
 
 Report the operational question, affected signals and consumers, exact changed paths, evidence, and remaining gaps. See the [README](README.md) for sources, manual scenarios, and companion skills.
+
+
+## Completion evidence
+
+- Provide signals, ownership, privacy boundaries, thresholds and end-to-end evidence.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.

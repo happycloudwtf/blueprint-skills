@@ -11,6 +11,8 @@ Treat version control as a safety boundary. Preserve user changes, make history 
 
 When a stable Git procedure keeps recurring, consider a documented project command via [Project Automation Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/project-automation-blueprint/SKILL.md). Keep the per-repository review, authorization, and verification rules below in force; a wrapper does not make publication automatic or authorized.
 
+When coordinating parallel contributors in one repository, use [Agent Orchestration Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/agent-orchestration-blueprint/SKILL.md) to assign one writer per mutable path and integrate independent work. This skill still owns worktree, staging, commit, and publication safety.
+
 Before changing a repository, establish facts:
 
 - Check whether Git is installed (`git --version`) and whether the current directory is inside a work tree (`git rev-parse --show-toplevel`). If Git is absent, explain what it enables and offer installation; do not install it silently.
@@ -108,3 +110,14 @@ For conflicts, stop at the conflict state, list affected files, explain ours/the
 - [ ] Documentation, roadmap, changelog, and release notes match the actual result.
 
 Report the preflight state, commands/checks, changed refs and paths, authentication limitations, confirmation boundary, verification evidence, and next action. Never claim a push or release from a local commit alone.
+
+
+## Completion evidence
+
+- Report intended paths, verified status/diff, authorization and exact Git outcome.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.
+
+
+## Optional deterministic helper
+
+Before a requested commit or publication, run the scoped change inventory and staged secret-indicator check when available. Resolve potential findings without revealing values and distinguish skipped coverage. The tool does not authorize or perform Git writes. See [`check_changes.py` input, command and limits](scripts/README.md). Run only within the authorized scope; if the helper or input is unavailable, state the limitation and use the relevant manual checks.

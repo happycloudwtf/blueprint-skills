@@ -6,6 +6,8 @@ license: MIT
 
 # Design Direction Blueprint
 
+Use [Asset Pipeline](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/asset-pipeline-blueprint/SKILL.md) after visual direction is approved, to inventory, transform, package and verify actual client delivery of the selected resources; this skill owns visual principles and art-direction decisions.
+
 Create a shared visual language from the product owner's decisions. Treat `DESIGN.md` as the authoritative design-direction record: exact tokens provide implementation values, and prose explains intent, hierarchy, usage, exceptions, and unresolved questions.
 
 This skill is an interview and decision-record workflow. It does not impose a style, generate a speculative theme, or silently convert an agent's taste into a product rule.
@@ -128,3 +130,9 @@ Cover the following categories, using the question bank for prompts and follow-u
 - If image content contains credentials, personal data, private customer information, or other sensitive material, do not persist it; ask for a sanitized reference or crop.
 - If the linter is unavailable, validate the YAML and section order as far as the available tools allow and report the unverified check.
 - If a broad change would invalidate existing screens, identify affected components and ask whether to migrate them now or document a staged transition.
+
+
+## Completion evidence
+
+- Record observed visual references, confirmed decisions, rules and verification evidence.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.

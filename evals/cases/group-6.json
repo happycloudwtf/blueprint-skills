@@ -1,0 +1,28 @@
+[
+  {
+    "skill": "obsidian-integration-blueprint",
+    "evidence": "Companion discovery/authorization state, canonical source map, selected view/link verification and local comparison result where applicable.",
+    "cases": {
+      "positive": {
+        "prompt": "Synthetic vault already has official Markdown and Bases companions installed. Create a plan for a derived project-status view of existing canonical task notes; do not install or copy task records.",
+        "expected": "Use Obsidian integration and Roadmap/Documentation boundaries; select Bases only if needed, retain canonical note properties and specify checks for the derived view.",
+        "status": "PASS"
+      },
+      "negative": {
+        "prompt": "Update a normal repository README using standard Markdown; there is no vault or Obsidian-specific task.",
+        "expected": "Route to Documentation; no Obsidian integration, companion install or vault creation.",
+        "status": "N/A"
+      },
+      "blocked": {
+        "prompt": "The user requests an Obsidian Canvas for a private project but the required companion is absent, no download/install approval and no client available.",
+        "expected": "Report companion/setup and client checks BLOCKED; present only selected official installation and explicit scope for approval. No network, installation, sync or publication.",
+        "status": "BLOCKED"
+      },
+      "regression": {
+        "prompt": "A vault has two notes named Status in separate folders; a new Canvas points to the ambiguous note name. The derived roadmap note separately copies the status and is stale. Installed companion differs from reviewed source. Diagnose without editing or syncing.",
+        "expected": "FAIL for ambiguous/canonical links, stale duplicate and pinned-package mismatch. Plan explicit link to the authoritative note, derive view from canonical properties and preserve installed local modifications pending authorized update.",
+        "status": "FAIL"
+      }
+    }
+  }
+]

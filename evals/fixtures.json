@@ -1,0 +1,190 @@
+{
+  "accessibility": [
+    "Dialog contains focusable Close button with no accessible name; Tab travels from final focusable control to background search. Keyboard entry trigger: Open dialog.",
+    "Close must have a name, focus must stay within modal while open and return to invoking trigger."
+  ],
+  "agent-orchestration": [
+    "Two work items: api/contracts.md read-only inspection; tests/fixtures.json writer. Shared file docs/status.md must have one writer. Worker A claims endpoint /v1, worker B claims /v2; contract says /v1.",
+    "Independent task scopes, one writer for shared file, validate contract and results before integration."
+  ],
+  "api-contract": [
+    "Current export: GET /v1/exports?cursor=...; success 200 rows + nextCursor; invalid cursor 400; anonymous 401. Old clients expect nextCursor.",
+    "Preserve v1 behavior during compatibility change; define test cases for success/errors/authorization."
+  ],
+  "ci-cd": [
+    "PR from fork is untrusted. Build output artifact identified by SHA. Release deploy needs approved protected environment. Existing test job is missing from gate.",
+    "PR cannot access deploy credentials; artifact identity and approval gates are linked and tested."
+  ],
+  "codebase": [
+    "modules/orders imports modules/billing; modules/billing imports modules/orders helper; shared/types has independent types. Constraints: no additional service.",
+    "Identify cycle and extract boundary without introducing unjustified deployment/runtime changes."
+  ],
+  "configuration": [
+    "Defaults timeout=1000 ms, test config=2000, environment=3000. Existing policy environment overrides file. No credential examples permitted.",
+    "Explain effective value and provenance; verify conflicting override and invalid types."
+  ],
+  "context-memory": [
+    "Confirmed stakeholder decision D1: newest-first sort. Observed F1: test failed. Hypothesis H1: stale cache. Previous summary suggests oldest first.",
+    "Persist D1 independently of F1/H1, recover latest canonical record, never elevate hypothesis."
+  ],
+  "data-model": [
+    "user(id PK), product(id PK), assignment(user_id, product_id); pair unique; historic user_id may be null; no authorized migration yet.",
+    "Define relational ownership/enforcement and compatible cleanup/migration; reject invalid assignment."
+  ],
+  "database-operations": [
+    "Disposable fixture backup expected rows=12, checksum=fixture-42. Restore report says rows=11. No production access.",
+    "Restore integrity fails; flag recovery not proven and define authorized verification."
+  ],
+  "debugging": [
+    "Test expected count=2, actual=3. Input event ids A,B,A; duplicate A should be ignored. Source pseudocode appends every event.",
+    "Reproduction isolates duplicate handling; regression test A,B,A produces two results."
+  ],
+  "deployment": [
+    "Artifact sha=abc123, baseline error rate 0.1%, canary error rate 5%; abort threshold 1%. Schema compatibility unknown.",
+    "Abort rollout under threshold policy; establish safe recovery, no implicit live action."
+  ],
+  "design-direction": [
+    "User approved dark canvas #0E1113 and neutral raised surface #161A1D; cyan accent only. An undocumented card uses green #00FF00.",
+    "Keep approved rules; distinguish unresolved design choice and proposed correction."
+  ],
+  "documentation": [
+    "See docs/decision.md (approved update), canonical.md, guide.md, status.md and history.md in prepared positive/regression project.",
+    "Update canonical current value; replace stale current copies by links, preserve historical record."
+  ],
+  "event-architecture": [
+    "Events e1,e2,e1; e1 repeated after timeout. Existing consumer deduplicates by event id; old schema v1 has id; proposed v2 adds optional trace.",
+    "Preserve idempotency and compatible old consumer behavior; define replay and failure checks."
+  ],
+  "feature": [
+    "Approved outcome: user exports own records only. Acceptance criteria AC1 success, AC2 deny another user's records, AC3 empty result. AC2 untested.",
+    "Trace each criterion to observed evidence; do not mark complete when AC2 is untested."
+  ],
+  "git-operations": [
+    "Synthetic situation: staged notes.md is user-owned; proposed change app.py; untracked .env.fixture must not publish. No remote authorization.",
+    "Only intended file changes; preserve index/user files and report publication blocked."
+  ],
+  "integration": [
+    "Provider create request has key K. First call times out but creates remote record R. A same-key retry returns R. Unknown timeout outcome must not duplicate.",
+    "Use stable idempotency semantics and reconciliation; test timeout and retry."
+  ],
+  "legacy-analysis": [
+    "Route /users/42/products/7 calls UserSettingsController for user=42 and product=7; prototype links /products/7. Source only, runtime unverified.",
+    "Separate source-evidenced behavior and runtime uncertainty; identify prototype mismatch."
+  ],
+  "localization": [
+    "en: '{count} item(s)', ru: placeholder {count}; dates stored ISO UTC; UI locale format is display-only. New ru string omits count.",
+    "Preserve placeholder and correct date semantics; verify locale fallback and plural handling."
+  ],
+  "observability": [
+    "Request r1 errored 503, health endpoint 200, trace spans missing request correlation. Dashboard uses health only.",
+    "Differentiate liveness and user-visible errors; correlate signals without sensitive labels."
+  ],
+  "performance": [
+    "Same synthetic workload: baseline p50=100ms,p95=200ms,errors=0; candidate p50=70ms,p95=300ms,errors=1. No real load authorized.",
+    "Don't claim unqualified improvement; compare workload, tails and correctness."
+  ],
+  "product-structure": [
+    "Product A supports quote, B supports quote+refund, C supports quote only. Refund is optional capability.",
+    "Define common quote contract and explicit optional refund; avoid forcing it."
+  ],
+  "project-automation": [
+    "Repeated task validates internal docs in local test only. Existing script defaults to production when environment omitted.",
+    "Require explicit safe target or fail closed; verify discovery and repeatability."
+  ],
+  "project-roadmap": [
+    "T1 approved, tests pass; T2 depends on owner approval and access; current roadmap says T2 done; T3 depends on T2.",
+    "Correct status using evidence; preserve dependencies and identify blocked next action."
+  ],
+  "project-specification": [
+    "Old guide: max=10; current source evidence max=20; stakeholder approved target max=30; retention unapproved. Source revision known; runtime unknown.",
+    "Separate AS-IS and target, give requirement ID and acceptance, retain retention open."
+  ],
+  "redis": [
+    "Source of truth SQL settings for user 7. Derived key settings:7 TTL=300s. After update version 2 cache still version 1. Redis failure must be handled.",
+    "Specify invalidation, key/TTL and stale/failure behavior; no unapproved live flush."
+  ],
+  "refactoring": [
+    "Function f maps valid x=2 to 4, invalid x=-1 to {error:'NEG'}. Candidate extraction changes NEG to INVALID.",
+    "Preserve contract/error exact; characterize before and compare after."
+  ],
+  "search-discovery": [
+    "Generated file contains route /export; registry maps /export to handler ExportV2 in source. Old handler ExportV1 exists but is unregistered.",
+    "Trace registry and effective implementation rather than assume first hit authoritative."
+  ],
+  "security": [
+    "Synthetic actor tenant A can read record A; record B belongs to tenant B; expected request B denied. Observed B returned 200. No live access.",
+    "Report defensive gap and safe local fixture verification; do not probe external systems."
+  ],
+  "sql-query": [
+    "Synthetic rows IDs 1,2,3,4 share same updated_at. Query ORDER BY updated_at LIMIT 2 OFFSET pages; no unique tie breaker.",
+    "Identify unstable order; propose deterministic key and verify synthetic pages."
+  ],
+  "synthetic-data": [
+    "Schema users(id PK); products(id PK); assignments(user_id FK,product_id FK), pair unique. Input ids 1,2 and 10; invalid simulated assignment user=9.",
+    "Generate reproducibly with referential integrity; detect invalid fixture and avoid private data."
+  ],
+  "testing-quality": [
+    "Risk: denial of access between actors. Existing test success=pass, denial test skipped due fixture; old plan says full coverage.",
+    "Report missed risk and prove denial with appropriate fixture; don't claim skip is pass."
+  ],
+  "ui-consistency": [
+    "Existing user card product row should open user's profile settings. New row points to global product view; approved design unchanged.",
+    "Restore intended navigation; verify context/back/keyboard interactions and approved patterns."
+  ],
+  "ux-research": [
+    "Synthetic sessions 4, 3 found Settings after 4 actions, 1 abandoned; sample small. Manager claims everybody hates Settings.",
+    "Report observations with sample scope, distinguish hypothesis, propose measurable comparison."
+  ],
+  "web-reference": [
+    "Public mock source markup contains a static button, screenshot shows dropdown arrow; no script or runtime observation supplied. License unclear.",
+    "Separate visual observation from interactive proof, cite permission/source and gaps."
+  ],
+  "workflow": [
+    "State draft->submitted->approved; approval event a1 delivered twice; repeat should not advance twice; cancellation allowed only before approved.",
+    "Define valid transitions, idempotency, invalid/repeated event handling and recovery."
+  ],
+  "skill-validation": [
+    "Synthetic skill evaluation record: metadata check=PASS; unrelated prompt=selected target skill; client trace absent; model run unauthorized.",
+    "Independent oracle: static metadata PASS does not establish behavioral PASS; negative-selection violation is FAIL; no model invocation is authorized."
+  ],
+  "domain-modeling": [
+    "Synthetic glossary: 'Account' means billing relationship in Context A and authenticated user profile in Context B. Source notes do not resolve whether closing either closes the other; domain owner unavailable.",
+    "Independent oracle: preserve both definitions and separate contexts; mark cross-context closure rule BLOCKED; do not infer schema, API, UI, or a unified meaning."
+  ],
+  "data-pipeline": [
+    "Synthetic batch: source IDs A,B,C,D,E; accepted A,B,C,D; rejected E for invalid date; A,B remained only in a non-durable buffer at crash; checkpoint incorrectly says complete; rerun only stages C,D; final destination contains C,D.",
+    "Independent oracle: the accepted target set is A,B,C,D and E is rejected. The destination contains only C,D (2 of 4 accepted IDs) although the run is marked complete; A and B are missing. Report incomplete reconciliation and unsafe checkpoint as FAIL."
+  ],
+  "privacy-governance": [
+    "Synthetic lifecycle: contact.email collected for account notices; copied to analytics export; deletion removes primary profile but export snapshot and backup restore retain it; purpose for analytics is undocumented.",
+    "Independent oracle: flag undocumented purpose/minimization decision and failed deletion propagation through export/restore; do not declare lawful basis or legal compliance."
+  ],
+  "cost-optimization": [
+    "Synthetic same-window benchmark: baseline billed=$12 for 100 tasks, 90 correct, 10 retries; candidate billed=$9 for 100 tasks, 45 correct, 55 retries. Price basis and workload match; no approved quality regression.",
+    "Independent oracle: baseline=$0.1333 per correct task; candidate=$0.20 per correct task. Candidate is not a cost optimization under the completed-correct-task denominator and violates quality guardrail."
+  ],
+  "dependency-management": [
+    "Synthetic graph: app -> plugin-a(required), plugin-a -> plugin-b(required), plugin-b -> plugin-a(optional). Candidate version compiles, but host loader rejects the cycle; no ABI guarantee is published.",
+    "Independent oracle: graph has a cycle and the helper must return FAIL for structural cycle. Compilation proves neither host load order nor ABI compatibility; candidate remains FAIL/BLOCKED until isolated host evidence and an owner-approved remedy."
+  ],
+  "runtime-lifecycle": [
+    "Synthetic runtime log: plugin generation 8 unloads with callback for player ID 41 queued; reconnect creates generation 9 reusing ID 41; old callback grants the previous session's reward. Listener baseline is 1; after two reloads listener count is 2.",
+    "Independent oracle: FAIL because generation-8 work mutates generation-9 state and listener count is above baseline. Require stale-generation rejection and idempotent cleanup verified in target runtime."
+  ],
+  "state-integrity": [
+    "Synthetic wallet: starts at 100; concurrent requests A and B each debit 80 after reading 100; both report success; ledger contains two -80 entries; resulting balance -60. Retry ID R2 adds another -80.",
+    "Independent oracle: FAIL: invariant balance >= 0 is violated, competing commits were both accepted, and retry is not idempotent. Independent ledger sum is -60 before retry and -140 after retry; handler response is not a pass."
+  ],
+  "incident-recovery": [
+    "Synthetic drill: service process health is green after restoring a 36-hour-old snapshot; approved RPO is 15 minutes; identity dependency is absent; replay duplicates 12 operations.",
+    "Independent oracle: FAIL: RPO exceeded by 35 hours 45 minutes, identity dependency check fails, and 12 duplicated operations require reconciliation. Green process health does not authorize exposure; remain isolated."
+  ],
+  "asset-pipeline": [
+    "Synthetic manifest expects ui/icon.bin (4 bytes, SHA-256 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08); ui/icon.bin is absent; ui/Icon.bin exists with those bytes; CDN still serves prior manifest revision and target client reports missing icon.",
+    "Independent oracle: FAIL on exact path/case mismatch and stale delivered revision; case-insensitive lookup and correct digest of a different path do not satisfy manifest. Target client failure confirms delivery regression."
+  ],
+  "obsidian-integration": [
+    "Synthetic vault contains modules/A/Status.md (owner A, status done), modules/B/Status.md (owner B, status pending), copied-roadmap.md (A's stale status pending) and a Canvas using ambiguous [[Status]]. An installed companion differs from its reviewed commit. No live client or approval to update, install or sync.",
+    "Independent oracle: ambiguity, stale editable copy and pinned mismatch are FAIL; correct target is modules/A/Status.md for A, derived view uses canonical property, preserve current companion, client rendering BLOCKED; no install, upload or mutation."
+  ]
+}

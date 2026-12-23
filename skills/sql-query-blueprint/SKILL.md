@@ -8,6 +8,8 @@ license: MIT
 
 ## 1. Establish the target and outcome
 
+Use [Data Pipeline](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/data-pipeline-blueprint/SKILL.md) when the task spans extraction, transformation, checkpoints, partial retries, and source-to-target reconciliation; this skill remains responsible for the individual query's semantics, plan, and safe execution against a known schema.
+
 Read project instructions, the database inventory/runbook, and the applicable schema or migration files. Confirm engine, version, environment, database, schema, qualified tables/views, table purpose, keys, constraints, indexes, and expected row grain. Use the approved access route and least-privileged role; never infer the production target from a default connection or copy credentials from configuration into the answer. Separate query design, read-only inspection, and execution of writes; each has its own scope.
 
 Keep the investigation narrow: read the relevant runbook and schema sections only, and load a companion skill only when the query task crosses into its ownership. Do not dump the whole schema, load all related skills, or repeatedly inspect unchanged sources.
@@ -30,3 +32,9 @@ In read-only or advice-only mode, keep files and systems unchanged; report evide
 After a decision or meaningful finding, update the existing query source, schema documentation, or change record in the same work slice. Record the environment, database and qualified objects, business purpose, expected result or affected-row bound, change or migration path, sanitized evidence, status, owner and next action. Link the project's endpoint/access runbook ([Database Operations](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/database-operations-blueprint/SKILL.md)), table semantics and migrations ([Data Model](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/data-model-blueprint/SKILL.md)), and key/invalidation contract ([Redis](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/redis-blueprint/SKILL.md)) when writes change cached data or bypass normal invalidation. Do not duplicate credentials, connection strings, or raw query output.
 
 Use [Documentation](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/documentation-blueprint/SKILL.md) and [Context Memory](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/context-memory-blueprint/SKILL.md) as optional companions: make exact paths discoverable from the existing project entry point, and before handoff or after context reset, re-read the saved record and recheck the target before any execution. Preserve confirmed decisions, verified observations, and untested assumptions as separate statuses. If the necessary access or evidence is missing, return the proposed query and verification steps, not a claim that it ran.
+
+
+## Completion evidence
+
+- Provide target/schema, query rationale, correctness/performance evidence and execution limits.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.

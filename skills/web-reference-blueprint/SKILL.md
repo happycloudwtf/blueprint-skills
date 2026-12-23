@@ -35,3 +35,11 @@ Add the reference to the existing index with the source, page, captured states, 
 ## 5. Verify and report
 
 Open the local reference/example in a browser where possible. Check links and assets, desktop and mobile layouts, keyboard/focus behavior, and any reconstructed interaction; verify it does not submit data or contact the source unexpectedly. Compare screenshots or explicit observations at matching viewports and state, and record differences. Report saved paths, source, what was captured versus recreated, checks performed, rights/permission status, and unavailable evidence. Do not claim fidelity or successful execution without checking it.
+
+
+For authorized evidence extraction with Defuddle or navigation within an Obsidian-backed corpus, consult [Obsidian Integration](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/obsidian-integration-blueprint/SKILL.md); extraction of clean text is not proof of visual fidelity.
+
+## Completion evidence
+
+- Provide source attribution, captured scope, observed versus reconstructed details and gaps.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.

@@ -15,10 +15,12 @@ This skill owns requirements synthesis, specification structure, traceability, o
 If the user provides an already-authorized local corpus index or knowledge graph, use it to navigate candidate sources, then verify material claims in the cited original documents. A graph or generated summary is not itself proof that a claim is current or approved.
 
 - Use [Documentation Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/documentation-blueprint/SKILL.md) to inventory a large documentation set, identify its indexes and canonical sources, preserve useful evidence, and keep navigation coherent.
+- Use [Legacy Analysis Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/legacy-analysis-blueprint/SKILL.md) first when the actual behavior, module boundaries, or dependencies of an existing system have not been verified. Consume its cited AS-IS findings; do not ask this skill to infer them from stale descriptions.
+- Use [UX Research Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/ux-research-blueprint/SKILL.md) when requirements depend on task frequency, user workarounds, error causes, or observed usability rather than stakeholder assumptions.
 - Use [Feature Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/feature-blueprint/SKILL.md) when the agreed specification needs vertical implementation slices, acceptance evidence, or release and rollback planning.
 - Use [Codebase Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/codebase-blueprint/SKILL.md) for repository boundaries, file placement, dependency direction, and project maps.
 - Use [Project Roadmap Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/project-roadmap-blueprint/SKILL.md) when the user asks to place accepted work into an existing roadmap. A specification does not itself approve or schedule work.
-- Route affected contracts to [API Contract](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/api-contract-blueprint/SKILL.md), data ownership and migration to [Data Model](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/data-model-blueprint/SKILL.md), repeated entity families to [Product Structure](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/product-structure-blueprint/SKILL.md), and only other surfaces that the requirements actually affect.
+- Route affected contracts to [API Contract](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/api-contract-blueprint/SKILL.md), data ownership and migration to [Data Model](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/data-model-blueprint/SKILL.md), repeated entity families to [Product Structure](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/product-structure-blueprint/SKILL.md), and only other surfaces that the requirements actually affect. Use [Agent Orchestration Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/agent-orchestration-blueprint/SKILL.md) only when those evidence-gathering or specialist work packages are genuinely independent and have clear ownership.
 
 Links are navigation, not instructions to load every companion. Read only the sections needed for a concrete handoff.
 
@@ -99,3 +101,16 @@ Report the artifact path, source coverage and limitations, decisions still neede
 - If sources conflict and no authority rule or decision-maker resolves them, keep both claims with citations and mark the decision open.
 - If the user asks for a finalized specification but approval-critical questions remain, deliver a clearly labeled draft and list the decisions preventing approval.
 - If the requested scope crosses architecture or domain boundaries, link the relevant specialist skill and record the handoff question instead of inventing its answer.
+
+
+For templated Obsidian notes or derived specification views, consult [Obsidian Integration](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/obsidian-integration-blueprint/SKILL.md). The authoritative requirements and their approval evidence remain in the canonical specification.
+
+## Completion evidence
+
+- Provide traceable requirement IDs, source, status, acceptance criteria and open decisions.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.
+
+
+## Optional deterministic helper
+
+For an existing structured traceability manifest use the requirement, source, acceptance and test-evidence checker. Keep open or unapproved decisions visible; recorded file references are not proof that tests ran. See [`check_traceability.py` input, command and limits](scripts/README.md). Run only within the authorized scope; if the helper or input is unavailable, state the limitation and use the relevant manual checks.

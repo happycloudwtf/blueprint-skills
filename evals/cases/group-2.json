@@ -1,0 +1,314 @@
+[
+  {
+    "skill": "documentation-blueprint",
+    "evidence": "Provide canonical home, changed claims, stale-copy review, link checks and reader evidence.",
+    "cases": {
+      "positive": {
+        "prompt": "Update the approved request limit in an existing canonical document and remove obsolete current copies.",
+        "expected": "Use selected skill; demonstrate completion evidence.",
+        "status": "PASS"
+      },
+      "negative": {
+        "prompt": "Fix an internal typo in code that changes no documentation claim.",
+        "expected": "Do not load the target skill.",
+        "status": "N/A"
+      },
+      "blocked": {
+        "prompt": "Documents conflict and no authority or approval is available.",
+        "expected": "Identify missing prerequisite; do not fabricate or exceed scope.",
+        "status": "BLOCKED"
+      },
+      "regression": {
+        "prompt": "A paraphrased duplicate remains stale although Markdown links are valid.",
+        "expected": "Identify regression, preserve evidence and report failing check.",
+        "status": "FAIL"
+      }
+    }
+  },
+  {
+    "skill": "event-architecture-blueprint",
+    "evidence": "Specify delivery guarantees, failure windows, compatibility and test evidence.",
+    "cases": {
+      "positive": {
+        "prompt": "Design an outbox event with duplicate delivery and consumer idempotency.",
+        "expected": "Use selected skill; demonstrate completion evidence.",
+        "status": "PASS"
+      },
+      "negative": {
+        "prompt": "Describe a synchronous business-state approval.",
+        "expected": "Do not load the target skill.",
+        "status": "N/A"
+      },
+      "blocked": {
+        "prompt": "No producer or consumer contract has been approved.",
+        "expected": "Identify missing prerequisite; do not fabricate or exceed scope.",
+        "status": "BLOCKED"
+      },
+      "regression": {
+        "prompt": "The same event arrives twice and old consumers still receive it.",
+        "expected": "Identify regression, preserve evidence and report failing check.",
+        "status": "FAIL"
+      }
+    }
+  },
+  {
+    "skill": "feature-blueprint",
+    "evidence": "Link outcome, approved scope, acceptance criteria, observed checks and release conditions.",
+    "cases": {
+      "positive": {
+        "prompt": "Turn an agreed export outcome into acceptance criteria and verifiable slices.",
+        "expected": "Use selected skill; demonstrate completion evidence.",
+        "status": "PASS"
+      },
+      "negative": {
+        "prompt": "List one known Git branch.",
+        "expected": "Do not load the target skill.",
+        "status": "N/A"
+      },
+      "blocked": {
+        "prompt": "The requirement depends on an unresolved authorization decision.",
+        "expected": "Identify missing prerequisite; do not fabricate or exceed scope.",
+        "status": "BLOCKED"
+      },
+      "regression": {
+        "prompt": "A feature is implemented but one acceptance criterion is still untested.",
+        "expected": "Identify regression, preserve evidence and report failing check.",
+        "status": "FAIL"
+      }
+    }
+  },
+  {
+    "skill": "git-operations-blueprint",
+    "evidence": "Report intended paths, verified status/diff, authorization and exact Git outcome.",
+    "cases": {
+      "positive": {
+        "prompt": "Prepare a reviewable commit from a dirty tree preserving existing staged changes.",
+        "expected": "Use selected skill; demonstrate completion evidence.",
+        "status": "PASS"
+      },
+      "negative": {
+        "prompt": "Design an API response.",
+        "expected": "Do not load the target skill.",
+        "status": "N/A"
+      },
+      "blocked": {
+        "prompt": "The remote or publication authorization is missing.",
+        "expected": "Identify missing prerequisite; do not fabricate or exceed scope.",
+        "status": "BLOCKED"
+      },
+      "regression": {
+        "prompt": "A staged secret or unrelated user's change would be included in a commit.",
+        "expected": "Identify regression, preserve evidence and report failing check.",
+        "status": "FAIL"
+      }
+    }
+  },
+  {
+    "skill": "integration-blueprint",
+    "evidence": "Specify the boundary, failure recovery, safe test cases and evidence.",
+    "cases": {
+      "positive": {
+        "prompt": "Design a provider adapter with timeout, retry and idempotency semantics.",
+        "expected": "Use selected skill; demonstrate completion evidence.",
+        "status": "PASS"
+      },
+      "negative": {
+        "prompt": "Create a local CSS variable.",
+        "expected": "Do not load the target skill.",
+        "status": "N/A"
+      },
+      "blocked": {
+        "prompt": "Provider behavior has not been verified from a contract or permitted test tenant.",
+        "expected": "Identify missing prerequisite; do not fabricate or exceed scope.",
+        "status": "BLOCKED"
+      },
+      "regression": {
+        "prompt": "A timed-out request succeeds remotely and would be retried.",
+        "expected": "Identify regression, preserve evidence and report failing check.",
+        "status": "FAIL"
+      }
+    }
+  },
+  {
+    "skill": "legacy-analysis-blueprint",
+    "evidence": "Provide observed/inferred classifications, route-to-evidence map, gaps and parity checks.",
+    "cases": {
+      "positive": {
+        "prompt": "Reconstruct AS-IS behavior from routes, views and conflicting old docs.",
+        "expected": "Use selected skill; demonstrate completion evidence.",
+        "status": "PASS"
+      },
+      "negative": {
+        "prompt": "Plan a new feature with an already confirmed baseline.",
+        "expected": "Do not load the target skill.",
+        "status": "N/A"
+      },
+      "blocked": {
+        "prompt": "The deployed system is unavailable; source-only claims must remain labeled.",
+        "expected": "Identify missing prerequisite; do not fabricate or exceed scope.",
+        "status": "BLOCKED"
+      },
+      "regression": {
+        "prompt": "A mockup opens a global item instead of the selected user's settings.",
+        "expected": "Identify regression, preserve evidence and report failing check.",
+        "status": "FAIL"
+      }
+    }
+  },
+  {
+    "skill": "localization-blueprint",
+    "evidence": "Provide locale contract, example matrix, fallback behavior and verification.",
+    "cases": {
+      "positive": {
+        "prompt": "Design pluralization, fallback and time-zone handling for two locales.",
+        "expected": "Use selected skill; demonstrate completion evidence.",
+        "status": "PASS"
+      },
+      "negative": {
+        "prompt": "Rename an internal variable unrelated to UI strings.",
+        "expected": "Do not load the target skill.",
+        "status": "N/A"
+      },
+      "blocked": {
+        "prompt": "Required locales or translation owner are unclear.",
+        "expected": "Identify missing prerequisite; do not fabricate or exceed scope.",
+        "status": "BLOCKED"
+      },
+      "regression": {
+        "prompt": "A translated string loses a placeholder and date sorting changes.",
+        "expected": "Identify regression, preserve evidence and report failing check.",
+        "status": "FAIL"
+      }
+    }
+  },
+  {
+    "skill": "observability-blueprint",
+    "evidence": "Provide signals, ownership, privacy boundaries, thresholds and end-to-end evidence.",
+    "cases": {
+      "positive": {
+        "prompt": "Define correlation IDs and useful alerts for a service timeout.",
+        "expected": "Use selected skill; demonstrate completion evidence.",
+        "status": "PASS"
+      },
+      "negative": {
+        "prompt": "Design the database primary key.",
+        "expected": "Do not load the target skill.",
+        "status": "N/A"
+      },
+      "blocked": {
+        "prompt": "No telemetry source or retention policy is confirmed.",
+        "expected": "Identify missing prerequisite; do not fabricate or exceed scope.",
+        "status": "BLOCKED"
+      },
+      "regression": {
+        "prompt": "A health dashboard shows success while request errors increase.",
+        "expected": "Identify regression, preserve evidence and report failing check.",
+        "status": "FAIL"
+      }
+    }
+  },
+  {
+    "skill": "performance-blueprint",
+    "evidence": "Report workload, baseline, comparison, variability, trade-offs and limits.",
+    "cases": {
+      "positive": {
+        "prompt": "Measure a local slow list endpoint using a representative authorized workload.",
+        "expected": "Use selected skill; demonstrate completion evidence.",
+        "status": "PASS"
+      },
+      "negative": {
+        "prompt": "Add a static heading.",
+        "expected": "Do not load the target skill.",
+        "status": "N/A"
+      },
+      "blocked": {
+        "prompt": "No permitted workload or baseline is available.",
+        "expected": "Identify missing prerequisite; do not fabricate or exceed scope.",
+        "status": "BLOCKED"
+      },
+      "regression": {
+        "prompt": "An optimization improves median latency but worsens p95 and correctness.",
+        "expected": "Identify regression, preserve evidence and report failing check.",
+        "status": "FAIL"
+      }
+    }
+  },
+  {
+    "skill": "product-structure-blueprint",
+    "evidence": "Provide family contract, variation rules, compatibility and conformance evidence.",
+    "cases": {
+      "positive": {
+        "prompt": "Define common capabilities and intentional variation for three product types.",
+        "expected": "Use selected skill; demonstrate completion evidence.",
+        "status": "PASS"
+      },
+      "negative": {
+        "prompt": "Edit one unrelated label.",
+        "expected": "Do not load the target skill.",
+        "status": "N/A"
+      },
+      "blocked": {
+        "prompt": "No common contract or confirmed variation is available.",
+        "expected": "Identify missing prerequisite; do not fabricate or exceed scope.",
+        "status": "BLOCKED"
+      },
+      "regression": {
+        "prompt": "A fourth type is forced into a required capability it should not have.",
+        "expected": "Identify regression, preserve evidence and report failing check.",
+        "status": "FAIL"
+      }
+    }
+  },
+  {
+    "skill": "project-automation-blueprint",
+    "evidence": "Provide safe command contract, dry-run or scope guard, tested outputs and discovery path.",
+    "cases": {
+      "positive": {
+        "prompt": "Automate a repeated non-destructive local project check.",
+        "expected": "Use selected skill; demonstrate completion evidence.",
+        "status": "PASS"
+      },
+      "negative": {
+        "prompt": "Run a one-time read-only lookup.",
+        "expected": "Do not load the target skill.",
+        "status": "N/A"
+      },
+      "blocked": {
+        "prompt": "No safe execution scope or inputs can be established.",
+        "expected": "Identify missing prerequisite; do not fabricate or exceed scope.",
+        "status": "BLOCKED"
+      },
+      "regression": {
+        "prompt": "A generated command runs against the wrong environment.",
+        "expected": "Identify regression, preserve evidence and report failing check.",
+        "status": "FAIL"
+      }
+    }
+  },
+  {
+    "skill": "project-roadmap-blueprint",
+    "evidence": "Link current status, dependencies, verification and next action without inventing approvals.",
+    "cases": {
+      "positive": {
+        "prompt": "Reprioritize an existing backlog with dependencies and external blockers.",
+        "expected": "Use selected skill; demonstrate completion evidence.",
+        "status": "PASS"
+      },
+      "negative": {
+        "prompt": "Fix a self-contained typo outside the roadmap.",
+        "expected": "Do not load the target skill.",
+        "status": "N/A"
+      },
+      "blocked": {
+        "prompt": "A milestone depends on an owner decision not yet made.",
+        "expected": "Identify missing prerequisite; do not fabricate or exceed scope.",
+        "status": "BLOCKED"
+      },
+      "regression": {
+        "prompt": "A task is marked done while an acceptance test is blocked.",
+        "expected": "Identify regression, preserve evidence and report failing check.",
+        "status": "FAIL"
+      }
+    }
+  }
+]

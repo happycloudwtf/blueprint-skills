@@ -1,0 +1,3 @@
+# Expert profile: set model to a strong provider-compatible option.
+# model = "provider/model"
+model_reasoning_effort = "high"

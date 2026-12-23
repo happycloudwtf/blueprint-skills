@@ -1,8 +1,10 @@
 # Blueprint Skills
 
-An installable collection of 31 independent, portable [Agent Skills](https://agentskills.io/specification) for designing, building, and maintaining software. Each skill lives in `skills/<skill-name>/` with its own `SKILL.md`, README, license, and any references or assets it needs. Install the collection or select only the skills you need.
+An installable collection of 47 independent, portable [Agent Skills](https://agentskills.io/specification) for designing, building, and maintaining software. Each skill lives in `skills/<skill-name>/` with its own `SKILL.md`, README, license, and any references or assets it needs. Install the collection or select only the skills you need.
 
 This repository is the canonical home for the collection. Browse the [skill catalog](BLUEPRINTS.md) or the [combination guide](GUIDE.md).
+
+The repository also includes a project-scoped [agent role collection](agents/README.md) for OpenCode and Codex, coordinated with these skills. Agent configs are optional and are not installed by the Skills CLI.
 
 ## Choose a skill
 
@@ -39,10 +41,26 @@ This repository is the canonical home for the collection. Browse the [skill cata
 | [Context Memory](skills/context-memory-blueprint) | Capture lasting rules, decisions, and findings and recover them without chat history. | [SKILL.md](skills/context-memory-blueprint/SKILL.md) |
 | [Web Reference](skills/web-reference-blueprint) | Capture a site's layout, delivered HTML/CSS/JS, and interaction patterns as a reusable design reference. | [SKILL.md](skills/web-reference-blueprint/SKILL.md) |
 | [Project Specification](skills/project-specification-blueprint) | Synthesize large legacy documentation sets or new project requirements into a traceable, reviewable technical specification. | [SKILL.md](skills/project-specification-blueprint/SKILL.md) |
+| [Legacy Analysis](skills/legacy-analysis-blueprint) | Reconstruct verified AS-IS behavior, dependencies, scenarios, and documentation gaps without changing the target. | [SKILL.md](skills/legacy-analysis-blueprint/SKILL.md) |
+| [Debugging](skills/debugging-blueprint) | Reproduce a specific failure, test hypotheses, locate its cause, and verify a minimal correction. | [SKILL.md](skills/debugging-blueprint/SKILL.md) |
+| [Agent Orchestration](skills/agent-orchestration-blueprint) | Delegate only independent work, manage ownership and dependencies, then integrate and verify results. | [SKILL.md](skills/agent-orchestration-blueprint/SKILL.md) |
+| [Synthetic Data](skills/synthetic-data-blueprint) | Generate safe, linked, reproducible synthetic datasets from schemas and business rules. | [SKILL.md](skills/synthetic-data-blueprint/SKILL.md) |
+| [UX Research](skills/ux-research-blueprint) | Investigate user needs and workflows, compare paths, and turn evidence into testable recommendations. | [SKILL.md](skills/ux-research-blueprint/SKILL.md) |
+| [Skill Validation](skills/skill-validation-blueprint) | Assess skill activation, method completeness, portability, and behavioral evidence using existing checks. | [SKILL.md](skills/skill-validation-blueprint/SKILL.md) |
+| [Domain Modeling](skills/domain-modeling-blueprint) | Clarify business language, invariants, ownership, and context boundaries before technical design. | [SKILL.md](skills/domain-modeling-blueprint/SKILL.md) |
+| [Data Pipeline](skills/data-pipeline-blueprint) | Design restartable data movement with validation, partial-failure handling, and reconciliation. | [SKILL.md](skills/data-pipeline-blueprint/SKILL.md) |
+| [Privacy Governance](skills/privacy-governance-blueprint) | Map data purposes, minimization, access, retention, de-identification, and deletion evidence. | [SKILL.md](skills/privacy-governance-blueprint/SKILL.md) |
+| [Cost Optimization](skills/cost-optimization-blueprint) | Measure cost per completed outcome and compare savings against quality and operating guardrails. | [SKILL.md](skills/cost-optimization-blueprint/SKILL.md) |
+| [Dependency Management](skills/dependency-management-blueprint) | Inventory direct/transitive components and verify compatibility, loading, security evidence, isolated updates, and rollback. | [SKILL.md](skills/dependency-management-blueprint/SKILL.md) |
+| [Runtime Lifecycle](skills/runtime-lifecycle-blueprint) | Verify startup, async cancellation, reload/reconnect, stale-work rejection, and resource cleanup in the actual runtime. | [SKILL.md](skills/runtime-lifecycle-blueprint/SKILL.md) |
+| [State Integrity](skills/state-integrity-blueprint) | Preserve approved state invariants under concurrency, retries, duplicates, and partial failure. | [SKILL.md](skills/state-integrity-blueprint/SKILL.md) |
+| [Incident Recovery](skills/incident-recovery-blueprint) | Contain incidents and qualify isolated service/data recovery against approved RPO/RTO and validation gates. | [SKILL.md](skills/incident-recovery-blueprint/SKILL.md) |
+| [Asset Pipeline](skills/asset-pipeline-blueprint) | Track resource provenance, build integrity, formats, cache behavior, and actual client delivery. | [SKILL.md](skills/asset-pipeline-blueprint/SKILL.md) |
+| [Obsidian Integration](skills/obsidian-integration-blueprint) | Connect canonical project notes, derived Bases and Canvas views with optional official Obsidian companions. | [SKILL.md](skills/obsidian-integration-blueprint/SKILL.md) |
 
 ## Install
 
-Install all 31 skills from this collection into the clients supported by the [Skills CLI](https://github.com/vercel-labs/skills):
+Install all 47 skills from this collection into the clients supported by the [Skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
 npx skills add happycloudwtf/blueprint-skills --skill '*'
@@ -65,3 +83,7 @@ Update project docs in the same slice as the behavior they describe. Link the ex
 ## License
 
 The collection index is MIT-licensed; each skill's license is included in its package directory. Third-party captured materials retain any rights stated by their owners.
+
+## Maintain and verify the collection
+
+Use the [quality checks and evaluation guide](docs/QUALITY.md) when changing skills or agents. For project-scoped, revision-pinned installation and conflict-safe updates, see [local skill management](docs/INSTALLATION.md). These are optional maintenance tools, not runtime requirements for individual skills.

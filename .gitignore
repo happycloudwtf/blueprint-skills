@@ -1,0 +1,52 @@
+# Python verification / build artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+/build/
+/dist/
+
+# Local package installations, profiles and rollback snapshots
+/.agents/skills/
+/.agents/roles/
+/.codex/
+/.opencode/
+/.claude/settings.local.json
+.blueprint-skills/
+
+# Private local evaluation outputs (keep evals/cases and synthetic fixtures)
+evals/runs/
+evals/results/
+evals/reports/
+/reports/local/
+
+# Secrets and local environment configuration (examples remain publishable)
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+id_rsa
+id_ed25519
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Editor backups and OS metadata
+*.swp
+*.bak
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+/.idea/

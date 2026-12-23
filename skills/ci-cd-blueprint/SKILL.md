@@ -8,6 +8,10 @@ license: MIT
 
 Make each change easy to validate and each release traceable to a trusted build. Continuous integration validates frequent changes; continuous delivery keeps verified changes releasable on demand. Automatically deploying to production is a separate policy choice, not a default.
 
+Use [Dependency Management](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/dependency-management-blueprint/SKILL.md) to define the supported dependency/host compatibility evidence and upgrade checks; this skill owns when the checks run, artifact provenance, promotion gates and release approvals.
+
+Use [Skill Validation](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/skill-validation-blueprint/SKILL.md) when defining checks for Agent Skill packages or instruction behavior; this skill owns pipeline execution and promotion gates. Keep model runs explicit and authorized rather than adding automatic paid evaluations to CI.
+
 ## 1. Map the existing delivery path
 
 When the same safe pipeline operation or check is repeatedly initiated by hand, [Project Automation Blueprint](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/project-automation-blueprint/SKILL.md) can help expose a documented command or manual workflow entry point. Keep artifact trust, job permissions, promotion policy, and approvals owned by this pipeline; do not hide them in an ad-hoc wrapper.
@@ -45,3 +49,9 @@ Promote the same bytes across environments by immutable ID; overlay approved env
 Lint or validate the workflow using existing project tooling. In a disposable or expressly authorized non-production environment, exercise pass and benign fail paths, irrelevant and shared-file changes, cold-cache builds, untrusted change isolation, pending/rejected approval, and overlapping promotion requests as relevant. Check actual recorded job status, run/revision links, outputs and permissions; do not equate static config review with a live policy check. Confirm the published digest matches the eligible build and promotion request. Use placeholders, not real secrets, in evidence.
 
 The runtime owner receives the artifact ID and provenance link, target, approval record if required, configuration/migration references, and a way to correlate runtime status to the request. The runtime process decides exposure, health, and recovery. Report checked/changed paths, commands or run links, observed results, gaps, and owners. See [manual scenarios](references/manual-scenarios.md) for a review exercise and the [README](README.md) for sources and companions.
+
+
+## Completion evidence
+
+- Record triggers, trust boundaries, promotion identity and observed pipeline checks.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.

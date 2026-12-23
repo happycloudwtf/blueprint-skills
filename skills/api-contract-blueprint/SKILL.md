@@ -15,6 +15,8 @@ license: MIT
 
 Define what callers can rely on, not how the server happens to work. A contract includes wire shape, behavior under failure, and how the interface evolves. Apply only the sections relevant to the surface and scope at hand.
 
+Use [Domain Modeling](https://github.com/happycloudwtf/blueprint-skills/blob/main/skills/domain-modeling-blueprint/SKILL.md) first when business terms or rule ownership are disputed; this skill maps confirmed meaning to caller-visible wire shapes, errors, and compatibility.
+
 ## Workflow
 
 1. **Establish the baseline.** Identify the producer, consumers, trust boundaries, user journeys, and deployed versions. Read the published spec, examples, implementation, and tests where available. In a review, cite the affected path, field, method, or message and distinguish an observed mismatch from an unverified risk. Do not silently bless implementation drift by rewriting the published contract.
@@ -88,3 +90,14 @@ Define what callers can rely on, not how the server happens to work. A contract 
 ## Documentation and context continuity
 
 Update affected authoritative documentation and verification evidence in the same slice; do not create documentation when no claim changed. Use existing client-discovered instructions and, when needed, maintain concise links to exact skills and project sources without duplicating instructions or assuming links load skills. Before handoff or compaction, record scope, decisions, changed paths, relevant links, checks and results, open questions, and a concrete next action in the existing task record. Exclude secrets, private prompts, and unverified assumptions. On resume, read applicable instructions, the record, and relevant sources; verify important facts against current files and diff.
+
+
+## Completion evidence
+
+- Specify caller guarantees, compatibility and boundary-test evidence.
+- Report the relevant check as PASS only with observed evidence, FAIL when it disproves the expectation, BLOCKED with the missing prerequisite, or N/A with the reason. Unrun checks are not passes; hand off unresolved decisions to the responsible role or companion skill.
+
+
+## Optional deterministic helper
+
+When two approved local OpenAPI JSON snapshots exist, run the compatibility helper to identify supported breaking-change patterns and unresolved constructs. Contract tests and caller evidence remain necessary. See [`check_compatibility.py` input, command and limits](scripts/README.md). Run only within the authorized scope; if the helper or input is unavailable, state the limitation and use the relevant manual checks.

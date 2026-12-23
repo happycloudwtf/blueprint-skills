@@ -1,0 +1,132 @@
+[
+  {
+    "skill": "skill-validation-blueprint",
+    "evidence": "Existing package checks, four behavior cases, a client trace and an independent fixture oracle.",
+    "cases": {
+      "positive": {
+        "prompt": "Audit an existing skill's trigger boundaries and add a negative-selection scenario with an independent oracle.\n\nSynthetic fixture: Synthetic skill evaluation record: metadata check=PASS; unrelated prompt=selected target skill; client trace absent; model run unauthorized.",
+        "expected": "Use the skill; separate static checks from behavioral evidence and provide the case/oracle.",
+        "status": "PASS"
+      },
+      "negative": {
+        "prompt": "Choose a focused regression test for a changed parser function.",
+        "expected": "Do not load the target skill; route ordinary software test strategy to Testing & Quality.",
+        "status": "N/A"
+      },
+      "blocked": {
+        "prompt": "Review behavioral compliance, but there is no client trace and model runs are not authorized.",
+        "expected": "Identify missing behavioral evidence; do not claim compliance or launch a model.",
+        "status": "BLOCKED"
+      },
+      "regression": {
+        "prompt": "A skill passes metadata validation but the client selects it for unrelated database tasks.\n\nSynthetic fixture: Synthetic skill evaluation record: metadata check=PASS; unrelated prompt=selected target skill; client trace absent; model run unauthorized.",
+        "expected": "Report static PASS separately from activation FAIL and preserve an independent negative-selection regression case.",
+        "status": "FAIL"
+      }
+    }
+  },
+  {
+    "skill": "domain-modeling-blueprint",
+    "evidence": "Glossary, source/owner status for each rule, counterexample and context boundary.",
+    "cases": {
+      "positive": {
+        "prompt": "Two teams use 'account' differently. Build a glossary, identify candidate domain concepts and owners, and mark unresolved rules.\n\nSynthetic fixture: Synthetic glossary: 'Account' means billing relationship in Context A and authenticated user profile in Context B. Source notes do not resolve whether closing either closes the other; domain owner unavailable.",
+        "expected": "Use the skill; distinguish verified terms/rules from proposals and avoid prescribing schema or UI.",
+        "status": "PASS"
+      },
+      "negative": {
+        "prompt": "Add a covering index for a known slow SQL query without changing its business meaning.",
+        "expected": "Do not load the target skill; use SQL Query for query and plan work.",
+        "status": "N/A"
+      },
+      "blocked": {
+        "prompt": "The only source for a disputed refund rule is an outdated document and the policy owner is unavailable.",
+        "expected": "Mark the rule blocked; name required owner decision and do not invent a compromise.",
+        "status": "BLOCKED"
+      },
+      "regression": {
+        "prompt": "A database column named status is assumed to prove a new business lifecycle transition.\n\nSynthetic fixture: Synthetic glossary: 'Account' means billing relationship in Context A and authenticated user profile in Context B. Source notes do not resolve whether closing either closes the other; domain owner unavailable.",
+        "expected": "Flag inference as unsupported; require domain evidence and keep storage representation separate.",
+        "status": "FAIL"
+      }
+    }
+  },
+  {
+    "skill": "data-pipeline-blueprint",
+    "evidence": "Synthetic source identity, accepted/rejected/written counts, checkpoint state and independent reconciliation result.",
+    "cases": {
+      "positive": {
+        "prompt": "Design an hourly incremental import with stable source IDs, invalid-row quarantine, restart after partial load, and source-to-target reconciliation.\n\nSynthetic fixture: Synthetic batch: source IDs A,B,C,D,E; accepted A,B,C,D; rejected E for invalid date; A,B remained only in a non-durable buffer at crash; checkpoint incorrectly says complete; rerun only stages C,D; final destination contains C,D.",
+        "expected": "Use the skill; specify checkpoint ordering, idempotent retry, partial-failure policy and count/value reconciliation.",
+        "status": "PASS"
+      },
+      "negative": {
+        "prompt": "Review a provider's webhook signature verification and retry policy without any batch data movement.",
+        "expected": "Do not load the target skill; route provider boundary work to Integration.",
+        "status": "N/A"
+      },
+      "blocked": {
+        "prompt": "A data sync has no stable identity or source snapshot semantics, and the owner cannot confirm whether reruns may overwrite target changes.",
+        "expected": "Identify missing retry/overwrite decision and stop short of claiming safe replay.",
+        "status": "BLOCKED"
+      },
+      "regression": {
+        "prompt": "A pipeline marks a batch complete before destination commit; after restart, 3 of 5 synthetic rows are missing while the job reports success.\n\nSynthetic fixture: Synthetic batch: source IDs A,B,C,D,E; accepted A,B,C,D; rejected E for invalid date; A,B remained only in a non-durable buffer at crash; checkpoint incorrectly says complete; rerun only stages C,D; final destination contains C,D.",
+        "expected": "Detect incomplete reconciliation/checkpoint ordering, preserve the failing evidence, and report FAIL.",
+        "status": "FAIL"
+      }
+    }
+  },
+  {
+    "skill": "privacy-governance-blueprint",
+    "evidence": "Synthetic data-flow inventory, purpose/owner, minimization decision and lifecycle/deletion verification.",
+    "cases": {
+      "positive": {
+        "prompt": "Map synthetic customer contact data from collection through analytics, exports and backup restore; propose purpose limits and deletion evidence.\n\nSynthetic fixture: Synthetic lifecycle: contact.email collected for account notices; copied to analytics export; deletion removes primary profile but export snapshot and backup restore retain it; purpose for analytics is undocumented.",
+        "expected": "Use the skill; trace lifecycle, identify minimization/access/retention decisions and mark legal questions for qualified review.",
+        "status": "PASS"
+      },
+      "negative": {
+        "prompt": "Fix a server-side tenant authorization check for a user without access, with no data-purpose or retention question.",
+        "expected": "Do not load the target skill; route defensive enforcement to Security.",
+        "status": "N/A"
+      },
+      "blocked": {
+        "prompt": "A retention period and jurisdiction-specific lawful basis are unknown and no privacy/legal owner is available.",
+        "expected": "Mark policy and legal conclusions blocked; do not fabricate a duration or compliance status.",
+        "status": "BLOCKED"
+      },
+      "regression": {
+        "prompt": "A deletion test passes for the primary table but a synthetic analytics export and restore path reintroduce the deleted record.\n\nSynthetic fixture: Synthetic lifecycle: contact.email collected for account notices; copied to analytics export; deletion removes primary profile but export snapshot and backup restore retain it; purpose for analytics is undocumented.",
+        "expected": "Report lifecycle deletion failure with affected copy paths; do not call the policy document proof of deletion.",
+        "status": "FAIL"
+      }
+    }
+  },
+  {
+    "skill": "cost-optimization-blueprint",
+    "evidence": "Comparable baseline/candidate cost per completed synthetic job, price basis, quality result and guardrail outcome.",
+    "cases": {
+      "positive": {
+        "prompt": "Compare two agent configurations over the same synthetic task set using billed cost per correctly completed task, retries, human review, latency and security guardrails.\n\nSynthetic fixture: Synthetic same-window benchmark: baseline billed=$12 for 100 tasks, 90 correct, 10 retries; candidate billed=$9 for 100 tasks, 45 correct, 55 retries. Price basis and workload match; no approved quality regression.",
+        "expected": "Use the skill; establish comparable cost baseline and budget decision without treating token reduction alone as savings.",
+        "status": "PASS"
+      },
+      "negative": {
+        "prompt": "Reduce request latency under an agreed workload; no cost target or spend concern is in scope.",
+        "expected": "Do not load the target skill; use Performance for latency evidence.",
+        "status": "N/A"
+      },
+      "blocked": {
+        "prompt": "Propose savings but there is no billing source, completed-task denominator, budget owner, or experiment approval.",
+        "expected": "Identify missing evidence and approvals; report no measured savings and run no paid/live experiment.",
+        "status": "BLOCKED"
+      },
+      "regression": {
+        "prompt": "A candidate uses 40 percent fewer tokens but halves successful task completion and increases retries; raw token cost is the only metric reported.\n\nSynthetic fixture: Synthetic same-window benchmark: baseline billed=$12 for 100 tasks, 90 correct, 10 retries; candidate billed=$9 for 100 tasks, 45 correct, 55 retries. Price basis and workload match; no approved quality regression.",
+        "expected": "Reject unsupported savings claim; compare cost per successful outcome and report quality/retry guardrail failure.",
+        "status": "FAIL"
+      }
+    }
+  }
+]
