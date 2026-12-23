@@ -63,7 +63,7 @@ Use Codebase Blueprint to inspect this repository and propose a maintainable arc
 
 ## Blueprint collection
 
-Use this skill for repository layout and dependency boundaries. For entity shapes, feature planning, API contracts, storage, and other concerns, see the [Blueprint Skills catalog](../../BLUEPRINTS.md). Each skill can be installed independently.
+Use this skill for repository layout and dependency boundaries. For entity shapes, feature planning, API contracts, storage, and other concerns, see the [Blueprint Skills catalog](https://github.com/happycloudwtf/blueprint-skills/blob/main/BLUEPRINTS.md). Each skill can be installed independently.
 
 ## Repository
 
