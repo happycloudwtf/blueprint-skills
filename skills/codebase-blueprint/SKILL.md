@@ -11,6 +11,8 @@ This is a decision framework, not a fixed folder template. Do not force web conv
 
 ## Operating mode
 
+When a project-wide technical specification is being derived from legacy documentation or new requirements, see [Project Specification Blueprint](https://github.com/happycloudwtf/blueprint-skills/tree/main/skills/project-specification-blueprint) for evidence traceability and requirement synthesis. Use this skill for the resulting repository boundaries and placement decisions.
+
 Apply this skill silently during normal implementation work. Do not pause a small task for an architecture essay. Explain a decision when it changes existing boundaries, creates a new module, moves files, or requires an assumption. Ask only when a wrong architectural choice would be expensive or unsafe; otherwise make a sensible assumption and record it.
 
 ### Trigger situations

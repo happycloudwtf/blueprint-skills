@@ -14,6 +14,8 @@ Deliver an observable improvement without breaking behavior people or systems al
 
 ## Choose the depth and stop point
 
+For a project-wide specification or a large evidence set whose current behavior and requirements have not yet been reconciled, start with [Project Specification Blueprint](https://github.com/happycloudwtf/blueprint-skills/tree/main/skills/project-specification-blueprint). Use this skill after the baseline is understood to define feature scope, vertical slices, acceptance evidence, and release/recovery planning.
+
 - **Plan only:** Inspect and propose; do not edit implementation or execute rollout or rollback. For review, report evidence-backed findings and what would block acceptance or release.
 - **Small and reversible:** State the outcome, expected behavior, affected area, and a focused regression check. If implementation is requested, make and verify the change; no separate design document needed.
 - **Cross-boundary or high-risk:** Use the full workflow for public contracts, shared or durable data, authorization, multiple owners, or hard-to-reverse effects. Surface required decisions and approvals before crossing those boundaries. A request to implement is not permission to deploy, mutate production data, or notify external parties.

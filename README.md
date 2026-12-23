@@ -1,6 +1,6 @@
 # Blueprint Skills
 
-An installable collection of 30 independent, portable [Agent Skills](https://agentskills.io/specification) for designing, building, and maintaining software. Each skill lives in `skills/<skill-name>/` with its own `SKILL.md`, README, license, and any references or assets it needs. Install the collection or select only the skills you need.
+An installable collection of 31 independent, portable [Agent Skills](https://agentskills.io/specification) for designing, building, and maintaining software. Each skill lives in `skills/<skill-name>/` with its own `SKILL.md`, README, license, and any references or assets it needs. Install the collection or select only the skills you need.
 
 This repository is the canonical home for the collection. Browse the [skill catalog](BLUEPRINTS.md) or the [combination guide](GUIDE.md).
 
@@ -38,10 +38,11 @@ This repository is the canonical home for the collection. Browse the [skill cata
 | [Accessibility](skills/accessibility-blueprint) | Design and verify accessible interfaces and complete user journeys. | [SKILL.md](skills/accessibility-blueprint/SKILL.md) |
 | [Context Memory](skills/context-memory-blueprint) | Capture lasting rules, decisions, and findings and recover them without chat history. | [SKILL.md](skills/context-memory-blueprint/SKILL.md) |
 | [Web Reference](skills/web-reference-blueprint) | Capture a site's layout, delivered HTML/CSS/JS, and interaction patterns as a reusable design reference. | [SKILL.md](skills/web-reference-blueprint/SKILL.md) |
+| [Project Specification](skills/project-specification-blueprint) | Synthesize large legacy documentation sets or new project requirements into a traceable, reviewable technical specification. | [SKILL.md](skills/project-specification-blueprint/SKILL.md) |
 
 ## Install
 
-Install all 30 skills from this collection into the clients supported by the [Skills CLI](https://github.com/vercel-labs/skills):
+Install all 31 skills from this collection into the clients supported by the [Skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
 npx skills add happycloudwtf/blueprint-skills --skill '*'

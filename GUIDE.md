@@ -7,6 +7,7 @@ Follow established placement for routine edits; use Codebase when a structural d
 | Situation | Start with | Add when needed |
 | --- | --- | --- |
 | New cross-layer feature | [Feature Blueprint](skills/feature-blueprint/SKILL.md) | Codebase, Product Structure, API, Data Model, UI, Security, Observability, Documentation |
+| Synthesize a large documentation corpus or new-project requirements into a technical specification | [Project Specification Blueprint](skills/project-specification-blueprint/SKILL.md) | Documentation for source inventory; Feature for delivery slices; Codebase and domain skills for concrete architecture/contracts; Project Roadmap only for approved work |
 | Change data ownership, table constraints, or migration shape | [Data Model Blueprint](skills/data-model-blueprint/SKILL.md) | SQL Query for affected query checks; Database Operations for live access and restore; Redis when derived keys change |
 | Write, debug, tune or safely run a SQL query | [SQL Query Blueprint](skills/sql-query-blueprint/SKILL.md) | Data Model for schema and migrations; Database Operations for access and recovery; Redis if writes invalidate cached data |
 | Provision or recover SQL, including protected database admin tools | [Database Operations Blueprint](skills/database-operations-blueprint/SKILL.md) | Data Model for table ownership; Deployment for rollout; Documentation and Context Memory for recoverable runbooks |

@@ -1,6 +1,6 @@
 # Blueprint Skills Catalog
 
-The collection contains 30 independent, portable [Agent Skills](https://agentskills.io/specification). Each skill is packaged in `skills/<skill-name>/` with its own `SKILL.md` and supporting files. Select one primary skill for a task; use companion skills only at their specific decision boundaries. Links between skills are navigation, not installation or runtime dependencies.
+The collection contains 31 independent, portable [Agent Skills](https://agentskills.io/specification). Each skill is packaged in `skills/<skill-name>/` with its own `SKILL.md` and supporting files. Select one primary skill for a task; use companion skills only at their specific decision boundaries. Links between skills are navigation, not installation or runtime dependencies.
 
 | Skill | Use it to decide | Instructions |
 | --- | --- | --- |
@@ -34,9 +34,12 @@ The collection contains 30 independent, portable [Agent Skills](https://agentski
 | [Accessibility Blueprint](skills/accessibility-blueprint) | How to make interfaces accessible and verify real user journeys | [SKILL.md](skills/accessibility-blueprint/SKILL.md) |
 | [Context Memory Blueprint](skills/context-memory-blueprint) | What to retain, where to save it, and how to recover it after compaction | [SKILL.md](skills/context-memory-blueprint/SKILL.md) |
 | [Web Reference Blueprint](skills/web-reference-blueprint) | How to capture a site's layout, delivered code, and interactions for later reference | [SKILL.md](skills/web-reference-blueprint/SKILL.md) |
+| [Project Specification Blueprint](skills/project-specification-blueprint) | How to synthesize project evidence and agreed needs into an implementation-ready, traceable specification | [SKILL.md](skills/project-specification-blueprint/SKILL.md) |
 
 ## Combining skills
 
 Start with the immediate task, not the entire catalog. For a feature spanning several layers, use Feature Blueprint to define the outcome and acceptance criteria, then consult only the skills covering changed boundaries. Carry findings forward as links to the repository's existing contracts and decisions, not as duplicate documents. A companion skill is advisory; it does not grant authorization or expand the user's request.
 
 See the [collection guide](GUIDE.md) for routing suggestions, examples, and manual smoke checks. For project work, link the selected skill and the exact project records from the project's instruction entry point.
+
+For large or new-project specification work, start with Project Specification, then consult Documentation for source authority, Feature for implementation slices, Codebase for structure, Project Roadmap for approved sequencing, and only the domain skills affected by the requirements.
